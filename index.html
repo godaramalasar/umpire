@@ -23,7 +23,8 @@ main{max-width:480px;margin:0 auto;padding:8px 12px 14px;display:flex;flex-direc
 .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .top h1{font-size:17px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--head)}
 .lv{display:none;flex:none;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:13px;font-weight:800;color:var(--mut)}
-.app .lv,.viewer .lv{display:block}.lv.on{background:var(--red);border-color:var(--red);color:#fff}
+.app .lv,.viewer .lv{display:block}
+#wsw{display:none}.app.viewer #wsw{display:block}.lv.on{background:var(--red);border-color:var(--red);color:#fff}
 .viewer .pad,.viewer .bot,.viewer #sb,.viewer #pbk,.viewer .strips{display:none!important}
 #vst{display:none}.viewer #vst{display:block;margin-top:6px}
 .thm{flex:none;width:54px;height:30px;border:0;border-radius:15px;padding:3px;display:flex;align-items:center;background:var(--grn);color:#fff;position:relative}
@@ -82,7 +83,7 @@ svg.mi{width:16px;height:16px;fill:currentColor}
 <main>
 <div class="top">
 <h1><span id="bat">Team A</span><small id="inn">1st inn</small></h1>
-<div class="tr"><button class="lv" id="lvb">Live</button><button class="thm" id="thm" aria-label="Day / Night"></button><button class="sm" id="hb">History</button><button class="sm" id="sb">Setup</button></div>
+<div class="tr"><button class="lv" id="lvb">Live</button><button class="thm" id="thm" aria-label="Day / Night"></button><button class="sm" id="hb">History</button><button class="sm" id="sb">Setup</button><button class="sm" id="wsw">Scoring</button></div>
 </div>
 
 <section class="score">
@@ -232,9 +233,28 @@ table.sc{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px;ta
 <label>2nd team <input id="sB" type="text" maxlength="20"></label>
 <label>Overs <input id="sO" type="number" inputmode="numeric" min="1" max="50"></label>
 <label>Player <input id="sP" type="number" inputmode="numeric" min="2" max="11"></label>
+<p class="hint" id="sCode" style="margin:-4px 0 8px"></p>
 <label id="amRow" style="display:none">Naam ke liye auto mic <input id="sM" type="checkbox" style="width:22px;height:22px"></label>
 <div class="note" id="sN"></div>
 <div class="row"><button id="sNo">Back</button><button class="ok" id="sOk">Save</button></div>
+<button id="sWatch" style="display:none;width:100%;height:40px;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600">Live match dekhein</button>
+</div></div>
+<style>
+.cdpg{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:var(--bg);text-align:center}
+.cdpg h2{margin:0;font-size:26px;color:var(--head)}.cdpg p{margin:0;color:var(--mut)}
+.cdpg input{width:180px;height:60px;font:inherit;font-size:34px;font-weight:800;letter-spacing:10px;text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+.cdpg button{width:180px;height:48px;border:0;border-radius:6px;background:var(--grn);color:#fff;font-weight:700;font-size:16px}
+</style>
+<div class="cdpg" id="cdPg"><h2>Umpire Malasar</h2><p>Live score dekhne ke liye match code daalein</p>
+<input id="cdIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" aria-label="Match code">
+<button id="cdGo">Score dekhein</button><div class="note" id="cdMsg"></div></div>
+<div class="dlg" id="dlgCode"><div>
+<p><b>Match dekhein</b></p>
+<p class="hint">Kisi khaas match ka code daalein, ya taaza match dekhein.</p>
+<label>Match code <input id="wcIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"></label>
+<div class="note" id="wcN"></div>
+<div class="row"><button id="wcLatest">Taaza match</button><button class="ok" id="wcGo">Dekhein</button></div>
+<button id="wcNo" style="width:100%;height:40px;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:600">Back</button>
 </div></div>
 <div class="dlg" id="dlgLive"><div>
 <p><b>Live score</b></p>
@@ -302,9 +322,11 @@ const $=i=>document.getElementById(i);
 const K='umpireBallCounter';
 const AND=window.Android||null; // Android app ka Kotlin bridge
 const FB_CONFIG={apiKey:"AIzaSyACe896XVhlmh2rIW951ot4vVFwRBgrAw4",authDomain:"umpiremalasar.firebaseapp.com",projectId:"umpiremalasar",storageBucket:"umpiremalasar.firebasestorage.app",messagingSenderId:"487999382017",appId:"1:487999382017:web:0243b090d883d6aa7c1600"};
-const LIVE_HOST='https://umpiremalasar.web.app';
-const VIEW_ID=(()=>{try{return new URLSearchParams(location.search).get('m')}catch(e){return null}})();
-const IS_VIEW=!!VIEW_ID&&!AND; // link se khula: sirf dekhna
+const LIVE_HOST='https://godaramalasar.github.io/umpire';
+const QS=(()=>{try{return new URLSearchParams(location.search)}catch(e){return null}})();
+const VIEW_ID=QS&&QS.get('m'), VIEW_C=QS&&QS.get('c');
+let IS_VIEW=(!!VIEW_ID||!!VIEW_C)&&!AND; // link ya code se khula (ya app me dekhne wala): sirf dekhna
+const HOME_CODE=!AND&&!IS_VIEW&&/(github\.io|web\.app|firebaseapp\.com)$/.test(location.hostname); // website ka home: code daalo
 const today=()=>{const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
 const fresh=c=>({autoMic:c?.autoMic??true,id:Date.now(),date:today(),v:4,mode:c?.mode||'fr',overs:c?.overs||8,players:c?.players||11,teams:c?.teams||['Team A','Team B'],cur:0,inns:[[],[]],ended:[false,false],target:null,bn:[[],[]],bw:[[],[]],ob:[[],[]]});
 const conv=a=>(a||[]).map(x=>typeof x==='number'?{t:'n',r:x}:x);
@@ -464,6 +486,7 @@ let lastT=0;
 function add(e){
   if(innDone(st.cur))return;
   const now=Date.now();if(now-lastT<450)return;lastT=now;
+  markUmpire();
   log().push(e);
   const dn=innDone(st.cur),nl=legOf(log());
   if(dn){vib([600,200,600,200,600]);flash()}
@@ -696,7 +719,7 @@ let sm='fr';
 const MH={fr:'Sirf 0–6, W aur Undo. Har ball par ek tap.',tr:'Wide, No-ball, Bye, Leg-bye bhi. Extra par 2 tap.'};
 function drawSeg(){document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===sm));$('mH').textContent=MH[sm]}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sm=b.dataset.m;if(!st.inns[0].length)$('sP').value=sm==='tr'?11:$('sP').value;drawSeg()});
-$('sb').onclick=()=>{$('amRow').style.display=AND?'flex':'none';$('sM').checked=st.autoMic!==false;sm=st.mode;drawSeg();$('sA').value=st.teams[0];$('sB').value=st.teams[1];$('sO').value=st.overs;$('sP').value=st.players;$('sN').textContent='';$('dlgSet').classList.add('show')};
+$('sb').onclick=()=>{$('sCode').textContent=st.code?'Match code: '+st.code:(AND&&FB_CONFIG?'Live chalu karne par match code banega':'');$('sWatch').style.display=(AND&&FB_CONFIG)?'block':'none';$('amRow').style.display=AND?'flex':'none';$('sM').checked=st.autoMic!==false;sm=st.mode;drawSeg();$('sA').value=st.teams[0];$('sB').value=st.teams[1];$('sO').value=st.overs;$('sP').value=st.players;$('sN').textContent='';$('dlgSet').classList.add('show')};
 $('sNo').onclick=()=>$('dlgSet').classList.remove('show');
 $('sOk').onclick=()=>{
   const o=parseInt($('sO').value,10),p=parseInt($('sP').value,10);
@@ -727,7 +750,7 @@ function summary(){
     if(bw.length)out.push('  '+bw.map(({S,j})=>`${wName(i,j)} ${S.w}/${S.r}`).join(', '));
     return out;
   };
-  const out=[`${st.so?'Super over · ':''}${bat(0)} vs ${bat(1)} · ${st.overs} over · ${st.date||''}`,...block(0)];
+  const out=[`${st.so?'Super over · ':''}${bat(0)} vs ${bat(1)} · ${st.overs} over · ${st.date||''}${st.code?' · Code '+st.code:''}`,...block(0)];
   if(st.cur===1){
     out.push(...block(1),`Target: ${st.target}`);
     out.push(innDone(1)?`Result: ${result()}`:`${bat(1)} ko ${st.target-runsOf(st.inns[1])} run chahiye, ${tot()-legOf(st.inns[1])} ball me`);
@@ -787,7 +810,7 @@ function drawList(){
   $('hl').innerHTML=P.length?P.map((m,i)=>withM(m,()=>{
     const a=st.inns[0],b=st.inns[1];
     const res=st.cur===1&&innDone(1)?result():'Poora nahi hua';
-    return `<div class="pm" data-i="${i}"><span>${esc(st.date||'')}${st.so?' · Super over':''}</span><b>${esc(bat(0))} ${runsOf(a)}/${wkOf(a)} · ${esc(bat(1))} ${runsOf(b)}/${wkOf(b)}</b><span>${esc(res)}</span></div>`;
+    return `<div class="pm" data-i="${i}"><span>${esc(st.date||'')}${st.so?' · Super over':''}${st.code?' · Code '+esc(st.code):''}</span><b>${esc(bat(0))} ${runsOf(a)}/${wkOf(a)} · ${esc(bat(1))} ${runsOf(b)}/${wkOf(b)}</b><span>${esc(res)}</span></div>`;
   })).join(''):'<div class="empty">Abhi koi match save nahi hai</div>';
 }
 function drawHist0(){
@@ -822,7 +845,7 @@ function drawHist0(){
   }
   if(pv)h+='<button class="sm" id="pcp" style="width:100%;height:40px;margin-top:4px">Scorecard copy karein</button>';
   $('hl').innerHTML=h;
-  $('hs').textContent=un?`Bina bowler: ${ovStr(un)} over`:'';
+  $('hs').textContent=[st.code?'Match code: '+st.code:'',un?`Bina bowler: ${ovStr(un)} over`:''].filter(Boolean).join(' · ');
 }
 $('hl').onclick=ev=>{
   if(plist){const m=ev.target.closest('[data-i]');if(m){pv=loadPast()[+m.dataset.i];plist=false;hv=0;hm='sc';drawHist()}return}
@@ -883,14 +906,33 @@ function loadFB(){
 }
 const liveUrl=()=>LIVE_HOST+'/?m='+liveUid;
 function livePush(){
-  if(!AND||!liveOn||!fb||!liveUid)return;
+  if(!AND||IS_VIEW||!liveOn||!fb||!liveUid)return;
+  if(!st.code){assignCode();return}
   clearTimeout(pushT);
-  pushT=setTimeout(()=>{fb.firestore().collection('live').doc(liveUid).set({s:JSON.stringify(st),t:fb.firestore.FieldValue.serverTimestamp()}).catch(()=>{})},700);
+  pushT=setTimeout(()=>{
+    const db=fb.firestore(),s=JSON.stringify(st),t=fb.firestore.FieldValue.serverTimestamp();
+    db.collection('live').doc(liveUid).set({s,t}).catch(()=>{});
+    if(st.code)db.collection('codes').doc(st.code).set({uid:liveUid,mid:st.id,s,t}).catch(()=>{});
+  },700);
 }
-function setLive(on){liveOn=on;try{localStorage.setItem('ubcLive',on?'1':'0')}catch(e){}drawLive();if(on)livePush()}
+// Har naye match ka 4 digit code (jo pehle se kisi ka na ho)
+var assigning=false;
+function assignCode(){
+  if(assigning||!fb||!liveUid)return;
+  assigning=true;
+  const db=fb.firestore(),mid=st.id;let tries=0;
+  const attempt=()=>{
+    const c=String(1000+Math.floor(Math.random()*9000)),ref=db.collection('codes').doc(c);
+    return db.runTransaction(tx=>tx.get(ref).then(d=>{if(d.exists)throw 'taken';tx.set(ref,{uid:liveUid,mid,s:JSON.stringify(st),t:fb.firestore.FieldValue.serverTimestamp()})}))
+      .then(()=>{assigning=false;if(st.id!==mid)return;st.code=c;save();drawLive();if($('dlgLive').classList.contains('show'))openLive()})
+      .catch(()=>{if(++tries<8)return attempt();assigning=false});
+  };
+  attempt();
+}
+function setLive(on){if(on)markUmpire();liveOn=on;try{localStorage.setItem('ubcLive',on?'1':'0')}catch(e){}drawLive();if(on)livePush()}
 function drawLive(){
   const b=$('lvb'),on=IS_VIEW||(liveOn&&!!liveUid);
-  b.textContent=on?'● LIVE':'Live';b.classList.toggle('on',on);
+  b.textContent=on?'● '+(st.code||'LIVE'):'Live';b.classList.toggle('on',on);
 }
 function openLive(){
   const go=$('lvGo');$('lvN').textContent='';
@@ -899,7 +941,7 @@ function openLive(){
     $('lvLink').style.display='none';go.textContent='Google se login';$('lvOff').style.visibility='hidden';
   }else{
     $('lvT').textContent=liveOn?'Score live ja raha hai. Ye link hamesha ek hi rahega — naye match me bhi.':'Live abhi band hai.';
-    $('lvLink').textContent=liveUrl();$('lvLink').style.display='block';
+    $('lvLink').textContent=(st.code?'Match code: '+st.code+'\n':'Match code ban raha hai…\n')+liveUrl();$('lvLink').style.display='block';
     go.textContent=liveOn?'Link WhatsApp / Share':'Live shuru karein';$('lvOff').style.visibility=liveOn?'visible':'hidden';
   }
   $('dlgLive').classList.add('show');
@@ -911,11 +953,11 @@ window.onSignIn=(token,err)=>{
     .then(r=>{liveUid=r.user.uid;setLive(true);openLive()})
     .catch(e=>{$('lvN').textContent='Login nahi hua: '+(e&&(e.code||e.message)||e)});
 };
-$('lvb').onclick=()=>{if(IS_VIEW)return;openLive()};
+$('lvb').onclick=()=>{if(IS_VIEW){if(AND){$('wcIn').value=watchCode||'';$('wcN').textContent='';$('dlgCode').classList.add('show')}return}openLive()};
 $('lvGo').onclick=()=>{
   if(!liveUid){$('lvN').textContent='Google account chunein…';try{AND.signIn()}catch(e){$('lvN').textContent='Login yahan nahi chalta'}}
   else if(!liveOn){setLive(true);openLive()}
-  else{try{AND.share(`Live score: ${bat(0)} vs ${bat(1)}\n${liveUrl()}`)}catch(e){}}
+  else{try{AND.share(`Live score: ${bat(0)} vs ${bat(1)}${st.code?`\nMatch code: ${st.code}`:''}\n${liveUrl()}\n(Code ${LIVE_HOST} par bhi daal sakte hain)`)}catch(e){}}
 };
 $('lvOff').onclick=()=>{setLive(false);$('dlgLive').classList.remove('show')};
 $('lvNo').onclick=()=>$('dlgLive').classList.remove('show');
@@ -923,18 +965,65 @@ if(AND&&FB_CONFIG){
   document.body.classList.add('app');drawLive();
   loadFB().then(()=>fb.auth().onAuthStateChanged(u=>{liveUid=u?u.uid:null;drawLive();if(u&&liveOn)livePush()})).catch(()=>{});
 }
+// Dekhne wale ke liye score dikhana (website ya app)
+function showDoc(d){
+  try{st=JSON.parse(d.data().s)}catch(e){return}
+  for(const k of ['bn','bw','ob'])if(!Array.isArray(st[k]))st[k]=[[],[]];
+  draw();drawLive();
+  const t=d.data().t;$('vst').textContent='Update: '+(t?t.toDate().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'abhi');
+  if($('sheet').classList.contains('show'))drawHist();
+}
 if(IS_VIEW){
   document.body.classList.add('viewer');drawLive();
   loadFB().then(()=>{
-    fb.firestore().collection('live').doc(VIEW_ID).onSnapshot(d=>{
-      if(!d.exists){$('vst').textContent='Abhi koi live match nahi';return}
-      try{st=JSON.parse(d.data().s)}catch(e){return}
-      for(const k of ['bn','bw','ob'])if(!Array.isArray(st[k]))st[k]=[[],[]];
-      draw();
-      const t=d.data().t;$('vst').textContent='Update: '+(t?t.toDate().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'abhi');
-      if($('sheet').classList.contains('show'))drawHist();
+    const ref=VIEW_C?fb.firestore().collection('codes').doc(VIEW_C):fb.firestore().collection('live').doc(VIEW_ID);
+    ref.onSnapshot(d=>{
+      if(!d.exists){$('vst').textContent=VIEW_C?'Ye match code nahi mila — dobara check karein':'Abhi koi live match nahi';return}
+      showDoc(d);
     },()=>{$('vst').textContent='Score load nahi hua — net check karein'});
   }).catch(()=>{$('vst').textContent='Score load nahi hua — net check karein'});
+}
+
+// ---------- App me dekhne wala (umpire nahi) ----------
+var unsubW=null,localSt=null,watchCode=null;
+function isUmpire(){try{if(localStorage.getItem('ubcUmpire')==='1')return true}catch(e){}return st.inns[0].length>0||st.cur===1}
+function markUmpire(){try{localStorage.setItem('ubcUmpire','1')}catch(e){}}
+function startWatch(code){
+  if(!AND||!FB_CONFIG)return;
+  if(!IS_VIEW){localSt=st;IS_VIEW=true;document.body.classList.add('viewer');sBat=[];sBowl=null;wNewJ=null;renderStrips();ex=null}
+  watchCode=code||null;
+  if(unsubW){unsubW();unsubW=null}
+  $('vst').textContent=code?'Match '+code+' khol rahe hain…':'Taaza live match dhoondh rahe hain…';
+  drawLive();
+  loadFB().then(()=>{
+    const db=fb.firestore();
+    const q=code?db.collection('codes').doc(code):db.collection('codes').orderBy('t','desc').limit(1);
+    unsubW=q.onSnapshot(r=>{
+      const d=code?r:(r.empty?null:r.docs[0]);
+      if(!d||!d.exists){$('vst').textContent=code?'Ye match code nahi mila':'Abhi koi live match nahi';return}
+      showDoc(d);
+    },()=>{$('vst').textContent='Score load nahi hua — net check karein'});
+  }).catch(()=>{$('vst').textContent='Score load nahi hua — net check karein'});
+}
+function stopWatch(){
+  if(unsubW){unsubW();unsubW=null}
+  IS_VIEW=false;document.body.classList.remove('viewer');
+  if(localSt)st=localSt;localSt=null;watchCode=null;
+  markUmpire();$('sheet').classList.remove('show');draw();drawLive();startInn();
+}
+$('wsw').onclick=stopWatch;
+$('sWatch').onclick=()=>{$('dlgSet').classList.remove('show');startWatch()};
+$('wcNo').onclick=()=>$('dlgCode').classList.remove('show');
+$('wcLatest').onclick=()=>{$('dlgCode').classList.remove('show');startWatch()};
+$('wcGo').onclick=()=>{const c=$('wcIn').value.trim();if(!/^\d{4}$/.test(c)){$('wcN').textContent='4 ank ka code daalein';return}$('dlgCode').classList.remove('show');startWatch(c)};
+if(AND&&FB_CONFIG&&!isUmpire())startWatch();
+
+// Website ka home: 4 digit code daalo
+if(HOME_CODE){
+  $('cdPg').style.display='flex';
+  const go=()=>{const c=$('cdIn').value.trim();if(!/^\d{4}$/.test(c)){$('cdMsg').textContent='4 ank ka code daalein';return}location.href=location.pathname+'?c='+c};
+  $('cdGo').onclick=go;
+  $('cdIn').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 }
 
 draw();startInn();
