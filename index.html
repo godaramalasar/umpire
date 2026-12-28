@@ -21,10 +21,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 <style>
 main{max-width:480px;margin:0 auto;padding:8px 12px 14px;display:flex;flex-direction:column;gap:8px;min-height:100svh}
 .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.top h1{font-size:17px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--head)}
+.top h1{flex:1;font-size:17px;margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--head)}
+.ic{flex:none;width:34px;height:32px;border:1px solid var(--line);border-radius:4px;background:var(--card);display:flex;align-items:center;justify-content:center;padding:0;color:var(--ink)}
+.ic svg{width:18px;height:18px;fill:currentColor}
 .lv{display:none;flex:none;height:32px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:13px;font-weight:800;color:var(--mut)}
 .app .lv,.viewer .lv{display:block}
-#wsw{display:none}.app.viewer #wsw{display:block}.lv.on{background:var(--red);border-color:var(--red);color:#fff}
+.lv.on{background:var(--red);border-color:var(--red);color:#fff}.lv.wait{background:var(--acc);border-color:var(--acc);color:#fff}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:50;max-width:90%;padding:8px 12px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
 .viewer .pad,.viewer .bot,.viewer #sb,.viewer #pbk,.viewer .strips{display:none!important}
 #vst{display:none}.viewer #vst{display:block;margin-top:6px}
 .thm{flex:none;width:54px;height:30px;border:0;border-radius:15px;padding:3px;display:flex;align-items:center;background:var(--grn);color:#fff;position:relative}
@@ -40,10 +44,11 @@ main{max-width:480px;margin:0 auto;padding:8px 12px 14px;display:flex;flex-direc
 .big{font-size:52px;font-weight:800;line-height:1;letter-spacing:-1px}
 .big small{font-size:20px;color:var(--mut);font-weight:600}
 .lbl{font-size:13px;color:var(--mut);margin-top:2px}
-.tgt{display:none;margin-top:8px;padding:5px 8px;border-radius:4px;background:light-dark(#fff1e6,#2a1d10);color:light-dark(#8a3c00,#ffb37a);font-weight:700;font-size:15px}
-.tgt.show{display:block}
-.tgt b{font-size:21px;font-weight:800;color:light-dark(#10241a,#fff);padding:0 2px}
-.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 4px}
+.tgt{margin-top:8px;height:34px;line-height:34px;padding:0 8px;border-radius:4px;background:light-dark(#fff1e6,#2a1d10);color:light-dark(#8a3c00,#ffb37a);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tgt.p1{background:var(--soft);color:var(--mut)}
+.tgt b{font-size:20px;font-weight:800;color:light-dark(#10241a,#fff);padding:0 2px}
+.dots{display:flex;flex-wrap:nowrap;justify-content:safe center;gap:6px;margin:10px 0 4px;height:32px;overflow-x:auto;scrollbar-width:none}
+.dots::-webkit-scrollbar{display:none}.dots i{flex:none}
 .dots i,.hr i{min-width:32px;height:32px;padding:0 6px;border-radius:16px;border:2px solid var(--line);font-style:normal;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;color:#fff}
 i.n{background:var(--grn2);border-color:var(--grn2)}
 i.z{background:var(--zero);border-color:var(--zero)}
@@ -59,13 +64,14 @@ i.ex{background:var(--ex);border-color:var(--ex);font-size:12px}
 .meta b{display:block;font-size:19px}
 .meta span{font-size:12px;color:var(--mut)}
 #m4{display:none}.meta.four #m4{display:block}
-.pair{display:grid;grid-template-columns:1fr 1px 1fr;margin-top:8px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
-.pair:empty{display:none}
+.pair{display:grid;grid-template-columns:1fr 1px 1fr;margin-top:8px;height:32px;border:1px solid var(--line);border-radius:4px;background:var(--soft)}
+.pair:empty{visibility:hidden}
 .pair i{background:var(--line);margin:6px 0}
 .pair button{height:30px;padding:0 6px;border:0;background:none;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pair button.on{color:var(--ink);font-weight:800}
 .pair button span{font-weight:500}
-.bline{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:4px;min-height:28px}
+.bline{display:flex;justify-content:center;align-items:center;flex-wrap:nowrap;gap:10px;margin-top:4px;height:28px;overflow:hidden;white-space:nowrap}
+.bline>*{flex:none}#msg{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
 #bwl{border:0;background:none;padding:2px 6px;font-size:14px;font-weight:600;color:var(--mut)}
 #bwl b{color:var(--ink);font-weight:800;margin-inline-start:4px}
 #bwl:empty{display:none}
@@ -78,12 +84,15 @@ i.ex{background:var(--ex);border-color:var(--ex);font-size:12px}
 .strip button.mic{background:var(--acc);color:#fff}
 .strip button.mic.on{background:var(--red)}
 .strip button.x{background:transparent;font-size:20px;padding:0 6px}
+.strip.two{flex-wrap:wrap}.strip .chips.full{flex:0 0 100%;order:9}
+.strip button.rn{background:transparent;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);font-weight:600}
 svg.mi{width:16px;height:16px;fill:currentColor}
 </style>
 <main>
 <div class="top">
+<button class="ic" id="hmb" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg></button>
 <h1><span id="bat">Team A</span><small id="inn">1st inn</small></h1>
-<div class="tr"><button class="lv" id="lvb">Live</button><button class="thm" id="thm" aria-label="Day / Night"></button><button class="sm" id="hb">History</button><button class="sm" id="sb">Setup</button><button class="sm" id="wsw">Scoring</button></div>
+<div class="tr"><button class="lv" id="lvb">Live</button><button class="sm" id="hb">History</button><button class="sm" id="sb">Setup</button></div>
 </div>
 
 <section class="score">
@@ -152,7 +161,7 @@ svg.mi{width:16px;height:16px;fill:currentColor}
 </main>
 
 <style>
-.dlg{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.dlg{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
 .dlg.show{display:flex}
 .dlg>div{background:var(--card);border-radius:8px;padding:14px;max-width:340px;width:100%;max-height:92svh;overflow-y:auto}
 .dlg p{margin:0 0 10px;font-size:16px}
@@ -173,9 +182,9 @@ svg.mi{width:16px;height:16px;fill:currentColor}
 .dlg .row .del{background:var(--red);color:#fff;border-color:var(--red)}
 .dlg pre{margin:0 0 8px;padding:10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:15px/1.45 Outfit,system-ui,sans-serif;white-space:pre-wrap;user-select:text}
 .note{font-size:13px;color:var(--mut);min-height:18px}
-.sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:35}
 .sheet.show{display:flex}
-.sheet>div{background:var(--card);width:100%;max-width:480px;max-height:85svh;overflow-y:auto;border-radius:8px 8px 0 0;padding:10px 12px 16px}
+.sheet>div{background:var(--card);width:100%;max-width:480px;height:85svh;overflow-y:auto;border-radius:8px 8px 0 0;padding:10px 12px 16px}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .tabs{display:flex;gap:4px;flex-wrap:wrap}
 .tabs button{height:30px;padding:0 10px;border:1px solid var(--line);background:var(--bg);border-radius:4px;font-size:13px;font-weight:600}
@@ -237,24 +246,6 @@ table.sc{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px;ta
 <label id="amRow" style="display:none">Naam ke liye auto mic <input id="sM" type="checkbox" style="width:22px;height:22px"></label>
 <div class="note" id="sN"></div>
 <div class="row"><button id="sNo">Back</button><button class="ok" id="sOk">Save</button></div>
-<button id="sWatch" style="display:none;width:100%;height:40px;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-weight:600">Live match dekhein</button>
-</div></div>
-<style>
-.cdpg{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:var(--bg);text-align:center}
-.cdpg h2{margin:0;font-size:26px;color:var(--head)}.cdpg p{margin:0;color:var(--mut)}
-.cdpg input{width:180px;height:60px;font:inherit;font-size:34px;font-weight:800;letter-spacing:10px;text-align:center;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
-.cdpg button{width:180px;height:48px;border:0;border-radius:6px;background:var(--grn);color:#fff;font-weight:700;font-size:16px}
-</style>
-<div class="cdpg" id="cdPg"><h2>Umpire Malasar</h2><p>Live score dekhne ke liye match code daalein</p>
-<input id="cdIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" aria-label="Match code">
-<button id="cdGo">Score dekhein</button><div class="note" id="cdMsg"></div></div>
-<div class="dlg" id="dlgCode"><div>
-<p><b>Match dekhein</b></p>
-<p class="hint">Kisi khaas match ka code daalein, ya taaza match dekhein.</p>
-<label>Match code <input id="wcIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000"></label>
-<div class="note" id="wcN"></div>
-<div class="row"><button id="wcLatest">Taaza match</button><button class="ok" id="wcGo">Dekhein</button></div>
-<button id="wcNo" style="width:100%;height:40px;margin-top:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:600">Back</button>
 </div></div>
 <div class="dlg" id="dlgLive"><div>
 <p><b>Live score</b></p>
@@ -267,6 +258,7 @@ table.sc{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px;ta
 <div class="dlg" id="dlgEd"><div>
 <p><b id="edT"></b></p>
 <div class="edrow"><input id="edIn" type="text" maxlength="24" autocomplete="off" enterkeyhint="done"><button id="edMic" class="micb" aria-label="Bolkar likhein"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></button></div>
+<div class="rc" id="edChips"></div>
 <div class="edb" id="edBack"></div>
 <div class="note" id="edN"></div>
 <div class="row"><button id="edNo">Back</button><button class="ok" id="edOk">Save</button></div>
@@ -299,14 +291,10 @@ table.sc{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px;ta
 <p>2nd innings yahin khatam karein?</p>
 <div class="row"><button id="enNo">Nahi</button><button class="del" id="enOk">Haan, khatam</button></div>
 </div></div>
-<div class="dlg" id="dlgRs"><div>
-<p>Naya match shuru karein? Dono innings ka record mit jayega. Setup wahi rahega.</p>
-<div class="row"><button id="rsNo">Nahi</button><button class="del" id="rsOk">Haan, naya match</button></div>
-</div></div>
 <div class="dlg" id="dlgCp"><div>
 <pre id="cpT"></pre>
 <div class="note" id="cpN"></div>
-<button id="cpSh" style="display:none;width:100%;height:44px;margin-bottom:6px;border:0;border-radius:6px;background:#25a35a;color:#fff;font-weight:700">WhatsApp / Share</button>
+<div class="row" style="margin:0 0 6px"><button class="ok" id="cpPh" style="background:#25a35a;border-color:#25a35a">Photo share</button><button id="cpSh" style="display:none">Text share</button></div>
 <div class="row"><button id="cpNo">Close</button><button class="ok" id="cpOk">Copy karein</button></div>
 </div></div>
 <div class="sheet" id="sheet"><div>
@@ -315,6 +303,268 @@ table.sc{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px;ta
 <div id="hl"></div>
 <div class="hsum" id="hs"></div>
 </div></div>
+
+<style>
+.pg{position:fixed;inset:0;z-index:26;background:var(--bg);display:none;overflow-y:auto;overscroll-behavior:contain}
+.pg.show{display:block}#home{z-index:25}#resPg{z-index:27}
+.pw{max-width:480px;margin:0 auto;padding:10px 12px 24px}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ph b{flex:1;font-size:18px;color:var(--head)}.ph span{font-size:13px;color:var(--mut);font-weight:600}
+.hh{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
+.lg{flex:none;width:44px;height:44px;border-radius:8px;background:var(--grn);display:flex;align-items:center;justify-content:center}
+.lg svg{width:34px;height:34px}
+.ht{flex:1}.ht b{display:block;font-size:20px;font-weight:800;color:var(--head);line-height:1.15}.ht span{font-size:12px;color:var(--mut)}
+.rsm{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:8px 10px;margin-bottom:8px;border:1px solid var(--grn);border-radius:6px;background:light-dark(#e9f6f2,#12261a)}
+.rsm .a{flex:1}.rsm span{display:block;font-size:12px;color:var(--mut)}.rsm b{font-size:15px}.rsm b small{color:var(--mut);font-weight:600}
+.rsm i{flex:none;font-style:normal;font-weight:800;font-size:13px;color:var(--grn)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tile{height:100px;border:0;border-radius:6px;padding:10px 12px;text-align:start;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--grn)}
+.tile.vw{background:var(--blu)}
+.tile svg{width:26px;height:26px;fill:currentColor}
+.tile b{display:block;font-size:17px;line-height:1.15}.tile span{font-size:12px;opacity:.85}
+.sh2{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.sh2 .ld{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pl 1.2s infinite}
+@keyframes pl{50%{opacity:.2}}
+.cbx{display:flex;gap:6px;margin-bottom:8px}
+.cbx input{flex:1;width:100%;height:40px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:inherit;font-size:18px;font-weight:800;letter-spacing:6px;text-align:center}
+.cbx input::placeholder{letter-spacing:1px;font-size:14px;font-weight:600}
+.cbx button{flex:none;height:40px;padding:0 14px;border:0;border-radius:4px;background:var(--grn);color:#fff;font-weight:700}
+.lc{display:block;width:100%;text-align:start;padding:7px 10px;margin-bottom:6px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.lc .l1{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin-bottom:2px}
+.lc .bd{font-weight:800;font-size:10px;padding:1px 5px;border-radius:3px;background:var(--red);color:#fff;letter-spacing:.4px}
+.lc .bd.off{background:var(--zero)}.lc .tm{margin-inline-start:auto;white-space:nowrap}
+.lc .l2{display:flex;justify-content:space-between;gap:8px;font-size:15px;line-height:1.35}
+.lc .l2 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lc .l2 span{font-weight:800;white-space:nowrap}.lc .l2 small{color:var(--mut);font-weight:600}
+.lc .l2.dim{color:var(--mut)}.lc .l2.dim span{font-weight:600}
+.lc .l3{font-size:12px;color:var(--acc);font-weight:700;margin-top:2px}.lc.done .l3{color:var(--grn)}
+.hn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.hn button{height:54px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.hn svg{width:20px;height:20px;fill:var(--grn)}
+.ver{text-align:center;font-size:11px;color:var(--mut);margin-top:14px}
+.web #hResume,.web .tiles,.web #hPl,.web #hPast,.nofb #tView,.nofb #lvSec{display:none}
+.nofb .tiles{grid-template-columns:1fr}.web .hn{grid-template-columns:1fr}
+.fl{font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.5px}
+.tm2{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.tm2 span{font-size:13px;color:var(--mut);font-weight:700}
+input.tx{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:600;padding:0 10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stp{display:grid;grid-template-columns:40px 1fr 40px;border:1px solid var(--line);border-radius:4px;overflow:hidden;height:42px}
+.stp button{border:0;background:var(--soft);font-size:20px;font-weight:700}
+.stp input{border:0;width:100%;text-align:center;font:inherit;font-size:18px;font-weight:800;background:var(--card);color:var(--ink);-moz-appearance:textfield}
+.stp input::-webkit-inner-spin-button{-webkit-appearance:none}
+.tsum{margin-top:10px;padding:8px 10px;min-height:56px;border-radius:4px;background:var(--soft);font-size:14px;font-weight:600}
+.ck{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600}.ck input{width:20px;height:20px}
+.big1{width:100%;height:50px;border:0;border-radius:6px;background:var(--grn);color:#fff;font-size:17px;font-weight:800;margin-top:12px}
+.rc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.rc:empty{display:none}
+.rc button{height:30px;padding:0 9px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:13px;font-weight:600}
+.pr{display:flex;align-items:center;gap:4px;padding-inline-start:4px;border-bottom:1px solid var(--line);height:42px}
+.pr .i{width:24px;font-size:12px;color:var(--mut)}
+.pr .n{flex:1;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr button{height:32px;min-width:34px;border:0;background:none;color:var(--mut);font-size:18px;display:flex;align-items:center;justify-content:center}
+.pr button svg{width:16px;height:16px;fill:currentColor}
+.pr button.cf{color:#fff;background:var(--red);border-radius:4px;font-size:13px;font-weight:700;padding:0 8px}
+.addr{display:flex;gap:6px;margin-bottom:8px}.addr .micb{height:42px}
+.addr .ok2{flex:none;height:42px;padding:0 14px;border:0;border-radius:4px;background:var(--grn);color:#fff;font-weight:700}
+.rcard{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+.rtop{background:var(--grn);color:#fff;padding:14px 12px;text-align:center}
+.rtop svg{width:34px;height:34px;fill:#f2c230}
+.rtop .t{font-size:21px;font-weight:800;line-height:1.2;margin-top:2px}
+.rtop .s{font-size:12px;opacity:.85;margin-top:4px}
+.rinn{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:16px}
+.rinn b{font-weight:800}.rinn small{color:var(--mut)}
+.rst{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+.rst div{background:var(--card);padding:8px 12px}.rst span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.rst b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rst em{font-style:normal;font-size:13px;color:var(--mut)}
+.rbt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rbt button{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:700;font-size:14px}
+.rbt .wa{grid-column:span 2;height:48px;border:0;background:#25a35a;color:#fff;font-size:16px}
+.rbt .so{grid-column:span 2;border:0;background:var(--acc);color:#fff}
+/* Developer page: hamesha dark, technical */
+.dev{background:#060d14;color:#c6d4df}
+.dev::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 50% at 50% 0,#0d3b2e 0,transparent 70%),linear-gradient(#ffffff07 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/22px 22px}
+.dev .pw{position:relative}
+.dev .ph b{color:#e8f2ea}.dev .ic{background:#0d1a24;border-color:#1c3242;color:#d7e6f0}
+.dvh{text-align:center;padding:6px 0 14px}
+.ring{position:relative;width:136px;height:136px;margin:0 auto}
+.ring::before,.ring::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#00e0a4,#1d6fd8,#a855f7,#f2c230,#00e0a4);animation:spin 5s linear infinite}
+.ring::after{inset:-10px;filter:blur(16px);opacity:.4}
+.ring img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;border:3px solid #060d14;z-index:1;object-fit:cover;background:#0a141d}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dvh h2{margin:14px 0 4px;font-size:25px;font-weight:800;color:#fff;letter-spacing:.3px}
+.role{display:inline-flex;align-items:center;gap:6px;font:700 12px ui-monospace,Menlo,monospace;color:#00e0a4;padding:3px 8px;border:1px solid #00e0a455;border-radius:3px;background:#00e0a412}
+.role i{width:7px;height:7px;border-radius:50%;background:#00e0a4;box-shadow:0 0 8px #00e0a4;animation:pl 1.4s infinite}
+.loc{font-size:12px;color:#7d93a3;margin-top:6px}
+.term{border:1px solid #1c3242;border-radius:6px;background:#0a141dee;overflow:hidden;margin-bottom:10px}
+.term .tb{display:flex;align-items:center;gap:5px;padding:6px 8px;background:#0f1c27;border-bottom:1px solid #1c3242;font:11px ui-monospace,Menlo,monospace;color:#7d93a3}
+.term .tb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
+.term .tb span{margin-inline-start:6px}
+.term pre{margin:0;padding:10px;min-height:252px;font:12px/1.6 ui-monospace,Menlo,'Cascadia Mono',monospace;color:#c6d4df;white-space:pre-wrap;user-select:text}
+.term .p{color:#00e0a4}.term .k{color:#7aa2ff}.term .o{color:#f2c230}.term .m{color:#7d93a3}
+.cur{display:inline-block;width:7px;height:13px;background:#00e0a4;vertical-align:-2px;animation:pl 1s steps(1) infinite}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kv div{border:1px solid #1c3242;border-radius:4px;padding:6px 4px;background:#0a141dee;text-align:center}
+.kv b{display:block;font:800 15px ui-monospace,Menlo,monospace;color:#fff}.kv span{font-size:10px;color:#7d93a3;text-transform:uppercase;letter-spacing:.5px}
+.dsec{font:700 11px ui-monospace,Menlo,monospace;color:#00e0a4;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 6px;display:flex;align-items:center;gap:8px}
+.dsec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#1c3242,transparent)}
+.arch{border:1px solid #1c3242;border-radius:6px;background:#0a141dee;padding:6px 4px}
+.arch svg{width:100%;display:block;font-family:ui-monospace,Menlo,monospace}
+.flow{stroke-dasharray:4 6;animation:fl .8s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}
+.stk{display:flex;flex-wrap:wrap;gap:5px}
+.stk span{font:600 11.5px ui-monospace,Menlo,monospace;padding:3px 7px;border:1px solid #1c3242;border-radius:3px;background:#0a141dee;color:#c6d4df}
+.stk span b{color:#00e0a4}
+.apl{border:1px solid #1c3242;border-radius:6px;background:#0a141dee}
+.apl div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid #1c3242}.apl div:last-child{border:0}
+.apl em{flex:none;width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:800 11px ui-monospace,Menlo,monospace;font-style:normal;color:#060d14}
+.apl b{display:block;font-size:14px;color:#fff;line-height:1.2}.apl span{font-size:12px;color:#7d93a3}
+.gh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:1px solid #1c3242;border-radius:6px;background:#0f1c27;color:#fff;font-weight:700;font-size:14px}
+.gh svg{width:18px;height:18px;fill:#fff}
+.cr{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border:1px solid #1c3242;border-radius:6px;background:#0a141dee}
+.av{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #f2c230;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.cr p{flex:1;margin:0}.cr b{display:block;color:#fff;font-size:15px;line-height:1.25}.cr p span{display:block;font-size:12.5px;color:#9fb3c2;line-height:1.35}
+.cr button{flex:none;height:30px;padding:0 10px;border:1px solid #1c3242;border-radius:4px;background:#0f1c27;color:#c6d4df;font-size:12px;font-weight:700}
+.cr button.cf{background:#d93a2b;border-color:#d93a2b;color:#fff}
+.crf{border:1px solid #1c3242;border-radius:6px;background:#0a141dee;padding:10px;display:flex;flex-direction:column;gap:8px}
+.crf>b{color:#fff;font-size:15px}
+.dev input.tx{background:#060d14;border-color:#1c3242;color:#fff}
+.crp{display:flex;align-items:center;gap:8px}
+.crp button{height:34px;padding:0 12px;border:1px solid #1c3242;border-radius:4px;background:#0f1c27;color:#e8f2ea;font-weight:700;font-size:13px}
+.crf .big1{margin-top:0;height:44px;font-size:15px}
+.crf .note{color:#7d93a3}
+.dfoot{text-align:center;font:11px ui-monospace,Menlo,monospace;color:#4f6676;margin-top:14px}
+</style>
+
+<div class="pg show" id="home"><div class="pw">
+<header class="hh">
+<div class="lg"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="10" width="21" height="3" rx="1.5" fill="#fff"/><rect x="13" y="15" width="4" height="23" rx="1" fill="#fff"/><rect x="20.5" y="15" width="4" height="23" rx="1" fill="#fff"/><rect x="28" y="15" width="4" height="23" rx="1" fill="#fff"/><circle cx="35" cy="34" r="7" fill="#d93a2b" stroke="#fff" stroke-width="1.5"/><path d="M30.5 30.5q4.5 3.5 9 7" stroke="#fff" stroke-width="1.2" fill="none" stroke-dasharray="1.5 1.5"/></svg></div>
+<div class="ht"><b>Umpire Malasar</b><span>Cricket scorer · Live score</span></div>
+<button class="thm" id="thm" aria-label="Day / Night"></button>
+</header>
+<div id="hResume"></div>
+<div class="tiles">
+<button class="tile" id="tStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l6 4.5z"/></svg><div><b>Match shuru karein</b><span>Naya match, toss ke saath</span></div></button>
+<button class="tile vw" id="tView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><div><b>Match dekhein</b><span>Live score, code se</span></div></button>
+</div>
+<section id="lvSec">
+<div class="sh2"><i class="ld"></i>Live matches <span id="lvCnt"></span></div>
+<div class="cbx"><input id="hcIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 ank ka match code" aria-label="Match code"><button id="hcGo">Dekhein</button></div>
+<div class="note" id="hcN" style="min-height:0"></div>
+<div id="lvList"></div>
+</section>
+<nav class="hn">
+<button id="hPl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.2.9 2.1 2.1 2.1 3.9v2h7v-2c0-2.7-5.3-4-8-4z"/></svg>Khiladi</button>
+<button id="hPast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l4 4 4-4H6a7 7 0 1 1 2.1 5l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8z"/></svg>Purane match</button>
+<button id="hDev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6z"/></svg>Developer</button>
+</nav>
+<div class="ver" id="hVer"></div>
+</div></div>
+
+<div class="pg" id="newPg"><div class="pw">
+<div class="ph"><button class="ic" id="nBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><b>Naya match</b></div>
+<div class="fl">Mode</div>
+<div class="seg" id="nMode"><button data-v="fr">Friendly<small>Sirf 0–6, W</small></button><button data-v="tr">Tournament<small>Wide, No-ball, Bye</small></button></div>
+<div class="fl">Teams</div>
+<div class="tm2"><input class="tx" id="nA" maxlength="20" placeholder="Team A" autocomplete="off"><span>vs</span><input class="tx" id="nB" maxlength="20" placeholder="Team B" autocomplete="off"></div>
+<div class="rc" id="nTeams"></div>
+<div class="g2">
+<div><div class="fl">Overs</div><div class="stp" data-f="nO"><button data-d="-1">−</button><input id="nO" type="number" inputmode="numeric" min="1" max="50"><button data-d="1">+</button></div></div>
+<div><div class="fl">Player (har team)</div><div class="stp" data-f="nP"><button data-d="-1">−</button><input id="nP" type="number" inputmode="numeric" min="2" max="11"><button data-d="1">+</button></div></div>
+</div>
+<div class="fl">Toss kisne jeeta?</div>
+<div class="seg" id="nToss"><button data-v="0"></button><button data-v="1"></button></div>
+<div class="fl">Toss jeet kar chuna</div>
+<div class="seg" id="nCh"><button data-v="bat">Batting</button><button data-v="bowl">Bowling</button></div>
+<div class="tsum" id="nSum"></div>
+<label class="ck" id="nMicRow"><input type="checkbox" id="nMic">Naye batsman par auto mic</label>
+<div class="note" id="nN"></div>
+<button class="big1" id="nGo">Match shuru karein</button>
+</div></div>
+
+<div class="pg" id="plPg"><div class="pw">
+<div class="ph"><button class="ic" id="plBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><b>Khiladi</b><span id="plCnt"></span></div>
+<div class="addr"><input class="tx" id="plIn" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="Naam"><button class="micb" id="plMic" aria-label="Bolkar likhein"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></button><button class="ok2" id="plAdd">Jodein</button></div>
+<div class="note" id="plN" style="min-height:0"></div>
+<div id="plList"></div>
+</div></div>
+
+<div class="pg" id="resPg"><div class="pw">
+<div class="ph"><button class="ic" id="rsBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><b>Match result</b></div>
+<div class="rcard">
+<div class="rtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-2V3H7v1H5a2 2 0 0 0-2 2v1a4 4 0 0 0 3.6 4A5 5 0 0 0 11 15v3H8v2h8v-2h-3v-3a5 5 0 0 0 4.4-4A4 4 0 0 0 21 7V6a2 2 0 0 0-2-2zM5 7V6h2v3a2 2 0 0 1-2-2zm14 0a2 2 0 0 1-2 2V6h2z"/></svg><div class="t" id="rTxt"></div><div class="s" id="rSub"></div></div>
+<div id="rInn"></div>
+<div class="rst" id="rStar"></div>
+</div>
+<div class="rbt">
+<button class="so" id="rSuper">Super over shuru karein</button>
+<button class="wa" id="rPhoto">Scorecard photo share</button>
+<button id="rCard">Poora scorecard</button><button id="rCopy">Text copy</button>
+<button id="rNew" style="grid-column:span 2">Naya match</button>
+</div>
+</div></div>
+
+<div class="pg dev" id="devPg"><div class="pw">
+<div class="ph"><button class="ic" id="dvBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><b>Developer</b></div>
+<div class="dvh">
+<div class="ring"><img id="dvImg" alt="Harman Godara" src="dev.jpg"></div>
+<h2>Harman Godara</h2>
+<div class="role"><i></i>Android Developer</div>
+<div class="loc">Malasar · Bikaner · Rajasthan</div>
+</div>
+<div class="term"><div class="tb"><i></i><i></i><i></i><span>harman@malasar: ~</span></div><pre id="dvT"></pre></div>
+<div class="kv"><div><b id="dvV">1.3</b><span>Version</span></div><div><b>&lt;1s</b><span>Live sync</span></div><div><b>8.0+</b><span>Android</span></div><div><b>hi-IN</b><span>Voice</span></div></div>
+<div class="dsec">Architecture</div>
+<div class="arch"><svg viewBox="0 0 320 132" aria-label="Umpire app se Firestore se viewers tak score jata hai">
+<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#00e0a4"/></marker></defs>
+<text x="160" y="14" fill="#7d93a3" font-size="9" text-anchor="middle">REALTIME SYNC · &lt; 1 SEC</text>
+<rect x="6" y="28" width="90" height="54" rx="4" fill="#0f1c27" stroke="#00e0a4"/>
+<text x="51" y="48" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">UMPIRE APP</text>
+<text x="51" y="62" fill="#7d93a3" font-size="8" text-anchor="middle">Kotlin + WebView</text>
+<text x="51" y="74" fill="#7d93a3" font-size="8" text-anchor="middle">offline queue</text>
+<rect x="115" y="28" width="90" height="54" rx="4" fill="#0f1c27" stroke="#f2c230"/>
+<text x="160" y="48" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">FIRESTORE</text>
+<text x="160" y="62" fill="#7d93a3" font-size="8" text-anchor="middle">asia-south2</text>
+<text x="160" y="74" fill="#7d93a3" font-size="8" text-anchor="middle">Delhi region</text>
+<rect x="224" y="28" width="90" height="54" rx="4" fill="#0f1c27" stroke="#7aa2ff"/>
+<text x="269" y="48" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">VIEWERS</text>
+<text x="269" y="62" fill="#7d93a3" font-size="8" text-anchor="middle">App · Web</text>
+<text x="269" y="74" fill="#7d93a3" font-size="8" text-anchor="middle">no login</text>
+<path class="flow" d="M97 55h16" stroke="#00e0a4" stroke-width="2" marker-end="url(#ah)"/>
+<path class="flow" d="M206 55h16" stroke="#00e0a4" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="6" y="96" width="90" height="26" rx="4" fill="none" stroke="#1c3242"/><text x="51" y="113" fill="#c6d4df" font-size="8" text-anchor="middle">Google Sign-In</text>
+<rect x="115" y="96" width="90" height="26" rx="4" fill="none" stroke="#1c3242"/><text x="160" y="113" fill="#c6d4df" font-size="8" text-anchor="middle">Owner-only write</text>
+<rect x="224" y="96" width="90" height="26" rx="4" fill="none" stroke="#1c3242"/><text x="269" y="113" fill="#c6d4df" font-size="8" text-anchor="middle">Read-only access</text>
+<path d="M51 83v12M160 83v12M269 83v12" stroke="#1c3242" stroke-dasharray="2 2"/>
+</svg></div>
+<div class="dsec">Tech stack</div>
+<div class="stk"><span><b>Kotlin</b> 2.2</span><span><b>Android</b> SDK 35</span><span><b>Gradle</b> 8.14</span><span><b>WebView</b> hybrid</span><span><b>JavaScript</b> ES2022</span><span><b>Firebase</b> Auth</span><span><b>Cloud</b> Firestore</span><span><b>Credential</b> Manager</span><span><b>Speech</b> API</span><span><b>Canvas</b> render</span><span><b>R8</b> minify</span><span><b>GitHub</b> Pages</span></div>
+<div class="dsec">Mere apps</div>
+<div class="apl">
+<div><em style="background:#00e0a4">UM</em><p style="margin:0"><b>Umpire Malasar</b><span>Cricket scoring aur live score</span></p></div>
+<div><em style="background:#7aa2ff">HD</em><p style="margin:0"><b>HARMAN DRONE</b><span>Drone seekhne ka app</span></p></div>
+<div><em style="background:#a855f7">AT</em><p style="margin:0"><b>HARMAN AERO TWIN</b><span>Drone simulator</span></p></div>
+<div><em style="background:#f2c230">HK</em><p style="margin:0"><b>HARMAN KHATA</b><span>Hisab-kitab khata</span></p></div>
+<div><em style="background:#ff7a1a">HC</em><p style="margin:0"><b>HARMAN CARDS</b><span>Card game scoreboard</span></p></div>
+<div><em style="background:#28c840">HV</em><p style="margin:0"><b>Harman Voice</b><span>Bolkar likhne ka app</span></p></div>
+</div>
+<div id="crSec" style="display:none">
+<div class="dsec">Credits · App ko behtar banane wale dost</div>
+<div id="crList"></div>
+<div class="crf" id="crForm" style="display:none">
+<b>Credit me naam jodein</b>
+<input class="tx" id="crN" maxlength="30" autocomplete="off" placeholder="Naam">
+<input class="tx" id="crH" maxlength="140" autocomplete="off" placeholder="Usne kya madad ki?">
+<div class="crp"><span class="av" id="crAv">?</span><button id="crG">Gallery</button><button id="crC">Camera</button><button id="crX" style="display:none">Photo hatao</button></div>
+<button class="big1" id="crAdd">Credit me jodein</button>
+<div class="note" id="crMsg">Sabko turant dikhega.</div>
+<input type="file" id="crFile" accept="image/*" hidden>
+</div>
+</div>
+<div class="dsec">Contact</div>
+<button class="gh" id="dvGh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/godaramalasar</button>
+<div class="dfoot">© 2026 Harman Godara · Made in Malasar</div>
+</div></div>
+<div class="toast" id="toast"></div>
+
 
 <script>
 {
@@ -325,7 +575,7 @@ const FB_CONFIG={apiKey:"AIzaSyACe896XVhlmh2rIW951ot4vVFwRBgrAw4",authDomain:"um
 const LIVE_HOST='https://godaramalasar.github.io/umpire';
 const QS=(()=>{try{return new URLSearchParams(location.search)}catch(e){return null}})();
 const VIEW_ID=QS&&QS.get('m'), VIEW_C=QS&&QS.get('c');
-let IS_VIEW=(!!VIEW_ID||!!VIEW_C)&&!AND; // link ya code se khula (ya app me dekhne wala): sirf dekhna
+var IS_VIEW=(!!VIEW_ID||!!VIEW_C)&&!AND; // link ya code se khula (ya app me dekhne wala): sirf dekhna
 const HOME_CODE=!AND&&!IS_VIEW&&/(github\.io|web\.app|firebaseapp\.com)$/.test(location.hostname); // website ka home: code daalo
 const today=()=>{const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
 const fresh=c=>({autoMic:c?.autoMic??true,id:Date.now(),date:today(),v:4,mode:c?.mode||'fr',overs:c?.overs||8,players:c?.players||11,teams:c?.teams||['Team A','Team B'],cur:0,inns:[[],[]],ended:[false,false],target:null,bn:[[],[]],bw:[[],[]],ob:[[],[]]});
@@ -350,8 +600,9 @@ if(!st.id){st.id=Date.now();st.date=today()}
 let ex=null;
 const vib=p=>{try{if(AND)AND.vibrate(JSON.stringify([].concat(p)));else navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const save=()=>{if(IS_VIEW)return;livePush();const j=JSON.stringify(st);try{localStorage.setItem(K,j)}catch(e){}try{AND&&AND.saveState(j)}catch(e){}};
+let toT=null;function toast(t){const e=$('toast');if(!e)return;e.textContent=t;e.classList.add('show');clearTimeout(toT);toT=setTimeout(()=>e.classList.remove('show'),2600)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const legal=e=>e.t==='n'||e.t==='w'||e.t==='b'||e.t==='lb'||(e.t==='ro'&&!e.x);
+const legal=e=>e.t==='n'||(e.t==='w'&&!e.x)||e.t==='b'||e.t==='lb'||(e.t==='ro'&&!e.x);
 const isW=e=>e.t==='w'||e.t==='ro';
 const runsOf=L=>L.reduce((x,e)=>x+(e.r||0),0);
 const wkOf=L=>L.filter(isW).length;
@@ -364,6 +615,21 @@ const bat=i=>st.teams[i];
 const sw=o=>[o.ns,o.s]=[o.s,o.ns];
 const bName=(i,k)=>st.bn[i][k]||('P'+(k+1));
 const wName=(i,j)=>st.bw[i][j]||('B'+(j+1));
+// Gaon ke fixed khiladi (team mix hoti rehti hai, naam wahi rehte hain)
+const RK='ubcRoster';
+const getRoster=()=>{try{const a=JSON.parse(localStorage.getItem(RK));return Array.isArray(a)?a:[]}catch(e){return[]}};
+const setRoster=a=>{try{localStorage.setItem(RK,JSON.stringify(a))}catch(e){}};
+const low=x=>String(x||'').trim().toLowerCase();
+const fixName=t=>getRoster().find(n=>low(n)===low(t))||t;
+// Kaun se naam dikhaayein: jo is innings me pehle se nahi aaye, aur doosri team wale nahi
+function rosterChips(kind,inn=st.cur){
+  const R=getRoster();if(!R.length)return[];
+  const has=(a,n)=>(a||[]).some(x=>low(x)===low(n)),B=st.bn,W=st.bw;
+  const no=kind==='bat'?[...B[inn],...W[inn],...(inn===1?B[0]:[])]:[...B[inn],...W[inn],...(inn===1?W[0]:[])];
+  const pri=kind==='bat'?W[1-inn]:(inn===1?B[0]:[]);
+  const ok=R.filter(n=>!has(no,n));
+  return[...ok.filter(n=>has(pri,n)),...ok.filter(n=>!has(pri,n))];
+}
 const MIC='<svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>';
 
 // Batsman ka hisab: poore log ko dobara chala kar
@@ -383,7 +649,7 @@ function replay(L){
     else if(e.t==='wd')sr=e.r-1;
     else if(e.t==='b'||e.t==='lb'){if(S)S.b++;sr=e.r}
     else if(e.t==='w'){
-      if(S)S.b++;
+      if(S&&!e.x)S.b++;
       const k=e.who==='n'?'ns':'s',idx=o[k];
       if(idx>=0)bats[idx].out=true;
       const nw=pick();
@@ -409,7 +675,7 @@ function replay(L){
 const isMeta=e=>e.t==='sw'||e.t==='rt'||e.t==='rb';
 function groups(L){const g=[];let n=0;for(const e of L){if(isMeta(e))continue;const k=Math.floor(n/6);while(g.length<=k)g.push([]);g[k].push(e);if(legal(e))n++}return g}
 function dot(e){
-  if(e.t==='w')return '<i class="wk">W</i>';
+  if(e.t==='w')return e.x?'<i class="wk">Wd W</i>':'<i class="wk">W</i>';
   if(e.t==='ro')return `<i class="wk">${e.x==='wd'?'Wd ':e.x==='nb'?'Nb ':''}RO${e.k?'+'+e.k:''}</i>`;
   if(e.t==='wd')return `<i class="ex">Wd${e.r>1?'+'+(e.r-1):''}</i>`;
   if(e.t==='nb')return `<i class="ex">Nb${e.r>1?'+'+(e.r-1):''}</i>`;
@@ -417,7 +683,7 @@ function dot(e){
   if(e.t==='lb')return `<i class="ex">Lb${e.r}</i>`;
   return `<i class="${e.r===0?'z':e.r===4?'b4':e.r===6?'b6':'n'}">${e.r}</i>`;
 }
-function freeHit(L){for(let i=L.length-1;i>=0;i--){const e=L[i],t=e.t;if(t==='wd'||isMeta(e)||(t==='ro'&&e.x==='wd'))continue;return t==='nb'||(t==='ro'&&e.x==='nb')}return false}
+function freeHit(L){for(let i=L.length-1;i>=0;i--){const e=L[i],t=e.t;if(t==='wd'||isMeta(e)||((t==='ro'||t==='w')&&e.x==='wd'))continue;return t==='nb'||(t==='ro'&&e.x==='nb')}return false}
 
 function innDone(i){
   const L=st.inns[i];
@@ -447,18 +713,20 @@ function draw(){
   const g=groups(L),real=L.filter(e=>!isMeta(e)),last=real[real.length-1];
   const fin=n>0&&r===0&&last&&legal(last);
   const cur=fin?g[n/6-1]:(g[o]||[]);
-  $('dots').innerHTML=cur.map(dot).join('')+'<i></i>'.repeat(Math.max(0,6-legOf(cur)));
+  const dd=$('dots');dd.innerHTML=cur.map(dot).join('')+'<i></i>'.repeat(Math.max(0,6-legOf(cur)));dd.scrollLeft=dd.scrollWidth;
   $('oRuns').textContent=runsOf(cur);
   $('bLeft').textContent=T-n;
   $('rr').textContent=n?(runs*6/n).toFixed(2):'0.00';
   $('meta').classList.toggle('four',two);
   const tg=$('tgt');
+  tg.classList.toggle('p1',!two);
   if(two){
     const need=st.target-runs,bl=T-n;
-    tg.classList.add('show');
-    if(done)tg.textContent=`Target ${st.target} · ${result()}`;else tg.innerHTML=`Target ${st.target} · ${esc(bat(1))} ko <b>${need}</b> run chahiye, <b>${bl}</b> ball me`;
+    if(done)tg.textContent=result();else tg.innerHTML=`Need <b>${need}</b> off <b>${bl}</b> ball · Target ${st.target}`;
     $('rrr').textContent=(!done&&bl>0)?(need*6/bl).toFixed(2):'—';
-  }else tg.classList.remove('show');
+  }else if(done)tg.innerHTML=`${esc(bat(1))} ka target <b>${runs+1}</b>`;
+  else if(n)tg.innerHTML=`Projected <b>${Math.round(runs*T/n)}</b> · ${st.overs} over`;
+  else tg.textContent=st.toss?tossTxt():`${st.overs} over ka match`;
   const RP=replay(L);
   const pb=k=>{const p=RP.bats[k],on=k===RP.s;return `<button data-k="${k}" class="${on?'on':''}">${esc(bName(st.cur,k))}${on?'*':''} <span>${p.r}(${p.b})</span></button>`};
   $('pair').innerHTML=(!done&&RP.s>=0&&RP.ns>=0)?pb(Math.min(RP.s,RP.ns))+'<i></i>'+pb(Math.max(RP.s,RP.ns)):'';
@@ -470,14 +738,15 @@ function draw(){
   document.querySelectorAll('[data-x]').forEach(b=>b.classList.toggle('act',ex===b.dataset.x));
   const m=$('msg');m.className='lbl';
   const XN={wd:'Wide',nb:'No-ball',b:'Bye',lb:'Leg-bye'};
-  if(done){m.classList.add('res');m.textContent=two?result():`1st innings khatam: ${bat(0)} ${runs}/${wk} (${ovStr(n)} ov)`}
+  if(done){m.classList.add('res');m.textContent=two?'Match khatam':'1st innings khatam'}
   else if(ex)m.textContent=XN[ex]+': run dabaayein';
   else if(freeHit(L)){m.classList.add('fh');m.textContent='FREE HIT'}
   else m.textContent='';
   const nx=$('nx');
   if(!two){nx.textContent=done?'2nd innings →':'Innings khatam';nx.classList.toggle('go',done);nx.style.visibility='visible'}
   else if(done&&isTie()){nx.textContent='Super over →';nx.classList.add('go');nx.style.visibility='visible'}
-  else{nx.textContent='Innings khatam';nx.classList.remove('go');nx.style.visibility=done?'hidden':'visible'}
+  else if(done){nx.textContent='Result →';nx.classList.add('go');nx.style.visibility='visible'}
+  else{nx.textContent='Innings khatam';nx.classList.remove('go');nx.style.visibility='visible'}
   save();
 }
 
@@ -486,13 +755,12 @@ let lastT=0;
 function add(e){
   if(innDone(st.cur))return;
   const now=Date.now();if(now-lastT<450)return;lastT=now;
-  markUmpire();
   log().push(e);
   const dn=innDone(st.cur),nl=legOf(log());
   if(dn){vib([600,200,600,200,600]);flash()}
   else if(legal(e)&&nl%6===0){vib([400,150,400]);flash()}
   else vib(isW(e)?[150,80,150]:40);
-  if(dn){sBat=[];sBowl=null;if(st.cur===1)archive()}
+  if(dn){sBat=[];sBowl=null;if(st.cur===1){archive();setTimeout(()=>{if(innDone(1)&&!IS_VIEW)showResult()},1400)}}
   else{
     if(isW(e))newBat();
     if(legal(e)&&nl%6===0&&st.ob[st.cur][nl/6]==null){sBowl=nl/6;wNewJ=null}
@@ -544,7 +812,7 @@ function androidSpeech(){
 try{if(AND)initD(androidSpeech());else if(window.claude?.use)window.claude.use('dictation').then(initD).catch(()=>{});else initD(webSpeech())}catch(e){}
 function micBat(){
   const k=sBat[0],c=st.cur;if(k==null)return;
-  if(!listen('bat',t=>{st.bn[c][k]=t;sBat.shift();refresh();setTimeout(autoMic,500)},x=>{const el=$('lvB');if(el)el.textContent=x}))openBat(k);else renderStrips();
+  if(!listen('bat',t=>{st.bn[c][k]=fixName(t);sBat.shift();refresh();setTimeout(autoMic,500)},x=>{const el=$('lvB');if(el)el.textContent=x}))openBat(k);else renderStrips();
 }
 function autoMic(){if(AND&&D&&st.autoMic!==false&&sBat.length&&!micOn&&!micFor)micBat()}
 function listen(who,cb,live){
@@ -560,10 +828,12 @@ function renderStrips(){
   const c=st.cur;let h='';
   if(sBat.length){
     const k=sBat[0],on=micFor==='bat';
-    h+=`<div class="strip"><span class="t">P${k+1} ka naam</span><span class="live" id="lvB">${on?'Boliye…':''}</span>`+
+    const rc=rosterChips('bat');
+    h+=`<div class="strip${rc.length?' two':''}"><span class="t">P${k+1} ka naam</span><span class="live" id="lvB">${on?'Boliye…':''}</span>`+
       (D?`<button class="mic${on?' on':''}" data-a="bmic">${MIC}${on?'Sun raha':'Naam bolo'}</button>`:'')+
       backList(k).map(r=>`<button data-a="rb" data-r="${r}">${esc(bName(c,r))} wapas</button>`).join('')+
-      `<button data-a="bed">Likho</button><button class="x" data-a="bx" aria-label="Band">×</button></div>`;
+      `<button data-a="bed">Likho</button><button class="x" data-a="bx" aria-label="Band">×</button>`+
+      (rc.length?`<div class="chips full">${rc.map(n=>`<button class="rn" data-a="bpick" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:'')+'</div>';
   }
   if(sBowl!=null){
     if(wNewJ!=null){
@@ -574,14 +844,19 @@ function renderStrips(){
     }else{
       const prev=st.ob[c][sBowl-1];
       const chips=st.bw[c].map((n,j)=>j===prev?'':`<button data-a="wpick" data-j="${j}">${esc(wName(c,j))}</button>`).join('');
-      h+=`<div class="strip"><span class="t">Over ${sBowl+1}:</span><div class="chips">${chips}<button class="mic" data-a="wnew">+ Naya bowler</button></div><button class="x" data-a="wx" aria-label="Band">×</button></div>`;
+      const rc=rosterChips('bowl').map(n=>`<button class="rn" data-a="wroster" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+      h+=`<div class="strip"><span class="t">Over ${sBowl+1}:</span><div class="chips">${chips}${rc}</div><button class="mic" data-a="wnew">+ Naya</button><button class="x" data-a="wx" aria-label="Band">×</button></div>`;
     }
   }
   if(h===lastH)return;
   lastH=h;$('strips').innerHTML=h;
   clearTimeout(sT);
-  if(h)sT=setTimeout(function tick(){if(micOn||$('dlgEd').classList.contains('show')){sT=setTimeout(tick,2000);return}sBat=[];sBowl=null;wNewJ=null;renderStrips()},3000);
+  if(h)sT=setTimeout(stripTick,3000);
 }
+function stripTick(){if(micOn||$('dlgEd').classList.contains('show')){sT=setTimeout(stripTick,2000);return}sBat=[];sBowl=null;wNewJ=null;renderStrips()}
+// Patti chhoone / chips scroll karne par 3 second phir se
+const stripHold=()=>{if(lastH){clearTimeout(sT);sT=setTimeout(stripTick,3000)}};
+$('strips').addEventListener('pointerdown',stripHold);$('strips').addEventListener('scroll',stripHold,true);
 $('strips').onclick=ev=>{
   const b=ev.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,c=st.cur;
@@ -590,13 +865,15 @@ $('strips').onclick=ev=>{
   else if(a==='rb')bringBack(+b.dataset.r);
   else if(a==='bx'){sBat.shift();renderStrips()}
   else if(a==='wpick'){st.ob[c][sBowl]=+b.dataset.j;sBowl=null;refresh()}
+  else if(a==='bpick'){const k=sBat[0];if(k==null)return;if(micFor==='bat'){micCb=null;D.stop().catch(()=>{})}st.bn[c][k]=b.dataset.n;sBat.shift();vib(20);refresh();setTimeout(autoMic,500)}
+  else if(a==='wroster'){const j=st.bw[c].length;st.bw[c].push(b.dataset.n);st.ob[c][sBowl]=j;sBowl=null;wNewJ=null;vib(20);refresh()}
   else if(a==='wnew'){
     const j=st.bw[c].length;st.bw[c].push('');st.ob[c][sBowl]=j;wNewJ=j;save();
-    if(!listen('bowl',t=>{st.bw[c][j]=t;sBowl=null;wNewJ=null;refresh()},x=>{const el=$('lvW');if(el)el.textContent=x}))openBowl(j,true);
+    if(!listen('bowl',t=>{st.bw[c][j]=fixName(t);sBowl=null;wNewJ=null;refresh()},x=>{const el=$('lvW');if(el)el.textContent=x}))openBowl(j,true);
     renderStrips();
   }
   else if(a==='wmic'){const j=wNewJ;if(micFor==='bowl'){D.stop().catch(()=>{});return}
-    if(!listen('bowl',t=>{st.bw[c][j]=t;sBowl=null;wNewJ=null;refresh()},x=>{const el=$('lvW');if(el)el.textContent=x}))openBowl(j,true);else renderStrips()}
+    if(!listen('bowl',t=>{st.bw[c][j]=fixName(t);sBowl=null;wNewJ=null;refresh()},x=>{const el=$('lvW');if(el)el.textContent=x}))openBowl(j,true);else renderStrips()}
   else if(a==='wed')openBowl(wNewJ,true);
   else if(a==='wx'){sBowl=null;wNewJ=null;renderStrips()}
 };
@@ -605,7 +882,7 @@ $('strips').onclick=ev=>{
 let edCb=null;
 function openEdit(title,val,cb){
   if(IS_VIEW)return;
-  $('edT').textContent=title;$('edIn').value=val;edCb=cb;$('edN').textContent='';$('edBack').innerHTML='';
+  $('edT').textContent=title;$('edIn').value=val;edCb=cb;$('edN').textContent='';$('edBack').innerHTML='';$('edChips').innerHTML='';
   $('dlgEd').classList.add('show');
   if(!D)setTimeout(()=>$('edIn').focus(),60);
 }
@@ -618,11 +895,14 @@ function backList(k){
 function bringBack(r){log().push({t:'rb',k:r,r:0});vib(40);sBat=[];refresh()}
 function openBat(k,inn=st.cur){
   openEdit(`P${k+1} ka naam`,st.bn[inn][k]||'',v=>{st.bn[inn][k]=v;if(inn===st.cur&&sBat[0]===k)sBat.shift();refresh()});
+  edChips(rosterChips('bat',inn));
   const bl=inn===st.cur?backList(k):[];
   if(bl.length)$('edBack').innerHTML='Iski jagah wapas:'+bl.map(r=>`<button data-r="${r}">${esc(bName(st.cur,r))}</button>`).join('');
 }
 $('edBack').onclick=ev=>{const b=ev.target.closest('[data-r]');if(!b)return;edCb=null;closeEd();bringBack(+b.dataset.r)};
-function openBowl(j,fromStrip,inn=st.cur){openEdit(`B${j+1} ka naam`,st.bw[inn][j]||'',v=>{st.bw[inn][j]=v;if(fromStrip){sBowl=null;wNewJ=null}refresh()})}
+function openBowl(j,fromStrip,inn=st.cur){openEdit(`B${j+1} ka naam`,st.bw[inn][j]||'',v=>{st.bw[inn][j]=v;if(fromStrip){sBowl=null;wNewJ=null}refresh()});edChips(rosterChips('bowl',inn))}
+function edChips(L){$('edChips').innerHTML=L.map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('')}
+$('edChips').onclick=ev=>{const b=ev.target.closest('[data-n]');if(!b)return;$('edIn').value=b.dataset.n;$('edOk').click()};
 $('edMic').onclick=()=>{
   if(micFor==='ed'){D?.stop().catch(()=>{});return}
   if(listen('ed',t=>{$('edIn').value=t;$('edMic').classList.remove('on')},x=>{$('edIn').value=x}))$('edMic').classList.add('on');
@@ -681,7 +961,13 @@ document.querySelectorAll('[data-r]').forEach(btn=>btn.onclick=()=>{
   else if((t==='b'||t==='lb')&&k>0)add({t,r:k});
   else add({t:'n',r:k});
 });
-$('wb').onclick=()=>{ex=null;add({t:'w',r:0,who:'s'})};
+$('wb').onclick=()=>{
+  if(innDone(st.cur))return;
+  if(ex==='nb'||ex==='b'||ex==='lb'){toast((ex==='nb'?'No-ball':ex==='b'?'Bye':'Leg-bye')+' par sirf Run out ho sakta hai');return}
+  if(freeHit(log())){toast('Free hit: sirf Run out ho sakta hai');return}
+  if(ex==='wd'){ex=null;add({t:'w',r:1,who:'s',x:'wd'});return} // wide par stumping
+  ex=null;add({t:'w',r:0,who:'s'});
+};
 document.querySelectorAll('[data-x]').forEach(btn=>btn.onclick=()=>{
   if(innDone(st.cur))return;
   ex=ex===btn.dataset.x?null:btn.dataset.x;vib(20);draw();
@@ -690,12 +976,14 @@ $('un').onclick=()=>{
   
   if(ex){ex=null;draw();return}
   if(st.cur===1&&st.ended[1]){st.ended[1]=false;draw();return}
+  if(st.cur===1&&!log().length){st.cur=0;st.ended[0]=false;st.target=null;sBat=[];sBowl=null;wNewJ=null;vib(20);draw();renderStrips();toast('Wapas 1st innings');return}
   const L=log();if(L.length){L.pop();vib(20);sBat=[];sBowl=null;wNewJ=null;draw();renderStrips()}
 };
 
 // Innings change
 $('nx').onclick=()=>{
   if(isTie()){startSuper();return}
+  if(st.cur===1&&innDone(1)){showResult();return}
   
   if(st.cur===0){
     const L=st.inns[0];
@@ -712,14 +1000,14 @@ $('nxOk').onclick=()=>{
   $('dlgNx').classList.remove('show');draw();startInn();
 };
 $('enNo').onclick=()=>$('dlgEnd').classList.remove('show');
-$('enOk').onclick=()=>{st.ended[1]=true;$('dlgEnd').classList.remove('show');vib([600,200,600]);archive();draw()};
+$('enOk').onclick=()=>{st.ended[1]=true;$('dlgEnd').classList.remove('show');vib([600,200,600]);archive();draw();setTimeout(showResult,500)};
 
 // Setup
 let sm='fr';
 const MH={fr:'Sirf 0–6, W aur Undo. Har ball par ek tap.',tr:'Wide, No-ball, Bye, Leg-bye bhi. Extra par 2 tap.'};
 function drawSeg(){document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===sm));$('mH').textContent=MH[sm]}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sm=b.dataset.m;if(!st.inns[0].length)$('sP').value=sm==='tr'?11:$('sP').value;drawSeg()});
-$('sb').onclick=()=>{$('sCode').textContent=st.code?'Match code: '+st.code:(AND&&FB_CONFIG?'Live chalu karne par match code banega':'');$('sWatch').style.display=(AND&&FB_CONFIG)?'block':'none';$('amRow').style.display=AND?'flex':'none';$('sM').checked=st.autoMic!==false;sm=st.mode;drawSeg();$('sA').value=st.teams[0];$('sB').value=st.teams[1];$('sO').value=st.overs;$('sP').value=st.players;$('sN').textContent='';$('dlgSet').classList.add('show')};
+$('sb').onclick=()=>{$('sCode').textContent=st.code?'Match code: '+st.code:(AND&&FB_CONFIG?'Live chalu karne par match code banega':'');$('amRow').style.display=AND?'flex':'none';$('sM').checked=st.autoMic!==false;sm=st.mode;drawSeg();$('sA').value=st.teams[0];$('sB').value=st.teams[1];$('sO').value=st.overs;$('sP').value=st.players;$('sN').textContent='';$('dlgSet').classList.add('show')};
 $('sNo').onclick=()=>$('dlgSet').classList.remove('show');
 $('sOk').onclick=()=>{
   const o=parseInt($('sO').value,10),p=parseInt($('sP').value,10);
@@ -735,9 +1023,7 @@ $('sOk').onclick=()=>{
 };
 
 // Naya match
-$('rs').onclick=()=>$('dlgRs').classList.add('show');
-$('rsNo').onclick=()=>$('dlgRs').classList.remove('show');
-$('rsOk').onclick=()=>{archive();st=fresh(st.so?{...st.base,mode:st.mode}:st);ex=null;$('dlgRs').classList.remove('show');draw();startInn()};
+$('rs').onclick=()=>openNew();
 
 // Copy
 function summary(){
@@ -750,7 +1036,9 @@ function summary(){
     if(bw.length)out.push('  '+bw.map(({S,j})=>`${wName(i,j)} ${S.w}/${S.r}`).join(', '));
     return out;
   };
-  const out=[`${st.so?'Super over · ':''}${bat(0)} vs ${bat(1)} · ${st.overs} over · ${st.date||''}${st.code?' · Code '+st.code:''}`,...block(0)];
+  const out=[`${st.so?'Super over · ':''}${bat(0)} vs ${bat(1)} · ${st.overs} over · ${st.date||''}${st.code?' · Code '+st.code:''}`];
+  if(st.toss)out.push(tossTxt());
+  out.push(...block(0));
   if(st.cur===1){
     out.push(...block(1),`Target: ${st.target}`);
     out.push(innDone(1)?`Result: ${result()}`:`${bat(1)} ko ${st.target-runsOf(st.inns[1])} run chahiye, ${tot()-legOf(st.inns[1])} ball me`);
@@ -769,14 +1057,17 @@ function archive(){
 function withM(m,f){const k=st;st=m;try{return f()}finally{st=k}}
 function startSuper(){
   archive();
-  const base=st.base||{overs:st.overs,players:st.players,teams:st.teams},t=st.teams,so=(st.so||0)+1;
+  const base=st.base||{overs:st.overs,players:st.players,teams:st.teams},t=st.teams,so=(st.so||0)+1,code=st.code;
   const bw=[st.bw[1].slice(),st.bw[0].slice()];
-  st=fresh({mode:st.mode,overs:1,players:3,teams:[t[1],t[0]]});st.so=so;st.base=base;st.bw=bw;
+  st=fresh({mode:st.mode,overs:1,players:3,teams:[t[1],t[0]]});st.so=so;st.base=base;st.bw=bw;st.go=1;if(code)st.code=code;
   ex=null;draw();startInn();
 }
-$('cb').onclick=()=>{$('cpT').textContent=summary();$('cpN').textContent='';$('dlgCp').classList.add('show')};
+let cpM=null;
+const openCopy=m=>{cpM=m||null;$('cpT').textContent=m?withM(m,summary):summary();$('cpN').textContent='';$('dlgCp').classList.add('show')};
+$('cb').onclick=()=>openCopy();
+$('cpPh').onclick=()=>sharePhoto(cpM);
 $('cpNo').onclick=()=>$('dlgCp').classList.remove('show');
-if(AND)$('cpSh').style.display='block';
+if(AND)$('cpSh').style.display='block';else $('cpPh').style.gridColumn='span 2';
 $('cpSh').onclick=()=>{try{AND.share($('cpT').textContent)}catch(e){}};
 $('cpOk').onclick=async()=>{
   if(AND){AND.copy($('cpT').textContent);$('cpN').textContent='Copy ho gaya — WhatsApp me paste karein';return}
@@ -791,7 +1082,7 @@ $('cpOk').onclick=async()=>{
 let hv=0,hm='sc';
 function bowlStats(i){
   const L=st.inns[i],g=groups(L),B=st.bw[i].map(()=>({b:0,r:0,w:0,m:0}));let un=0;
-  const conc=e=>e.t==='n'||e.t==='wd'||e.t==='nb'?e.r:e.t==='ro'?(e.x?e.r:e.k):0;
+  const conc=e=>e.t==='n'||e.t==='wd'||e.t==='nb'||e.t==='w'?(e.r||0):e.t==='ro'?(e.x?e.r:e.k):0;
   g.forEach((ov,o)=>{const j=st.ob[i][o];const S=j!=null?B[j]:null;if(!S){un+=legOf(ov);return}
     let c=0;for(const e of ov){if(legal(e))S.b++;c+=conc(e);if(e.t==='w')S.w++}
     S.r+=c;if(legOf(ov)===6&&c===0)S.m++});
@@ -835,7 +1126,7 @@ function drawHist0(){
     return `<tr data-k="${i}"><td class="${st.bn[hv][i]?'':'no'}">${esc(bName(hv,i))}${mk}</td><td class="r">${p.r}${p.out||p.ret?'':'*'}</td><td>${p.b}</td><td>${p.f4}</td><td>${p.f6}</td><td>${p.b?(p.r*100/p.b).toFixed(1):'0.0'}</td></tr>`;
   }).join('')+'</tbody></table>';
   const sumT=f=>L.reduce((x,e)=>x+f(e),0);
-  const xb=sumT(e=>e.t==='b'?e.r:0),xl=sumT(e=>e.t==='lb'?e.r:0),xw=sumT(e=>e.t==='wd'||(e.t==='ro'&&e.x==='wd')?e.r:0),xn=sumT(e=>e.t==='nb'||(e.t==='ro'&&e.x==='nb')?1:0);
+  const xb=sumT(e=>e.t==='b'?e.r:0),xl=sumT(e=>e.t==='lb'?e.r:0),xw=sumT(e=>e.t==='wd'||((e.t==='ro'||e.t==='w')&&e.x==='wd')?e.r:0),xn=sumT(e=>e.t==='nb'||(e.t==='ro'&&e.x==='nb')?1:0);
   h+=`<div class="tline"><b>Extras ${xb+xl+xw+xn}</b><span>b ${xb}, lb ${xl}, w ${xw}, nb ${xn}</span></div>`;
   h+=`<div class="tline tot"><b>Total ${runsOf(L)}-${wkOf(L)}</b><span>${ovStr(n)} Ov, RR ${n?(runsOf(L)*6/n).toFixed(2):'0.00'}${hv===1?' · Target '+st.target:''}</span></div>`;
   const {B,un}=bowlStats(hv);
@@ -849,7 +1140,7 @@ function drawHist0(){
 }
 $('hl').onclick=ev=>{
   if(plist){const m=ev.target.closest('[data-i]');if(m){pv=loadPast()[+m.dataset.i];plist=false;hv=0;hm='sc';drawHist()}return}
-  if(ev.target.closest('#pcp')){$('cpT').textContent=withM(pv,summary);$('cpN').textContent='';$('dlgCp').classList.add('show');return}
+  if(ev.target.closest('#pcp')){openCopy(pv);return}
   if(pv)return;
   if(ev.target.closest('#swb')){log().push({t:'sw',r:0});vib(30);refresh();return}
   const r=ev.target.closest('[data-k],[data-j]');if(!r)return;
@@ -885,7 +1176,9 @@ window.appBack=()=>{
   const d=[...document.querySelectorAll('.dlg.show')].pop();
   if(d){if(d.id==='dlgEd'){edCb=null;closeEd()}else d.classList.remove('show');return true}
   if($('sheet').classList.contains('show')){if(pv||plist)$('pbk').click();else $('sheet').classList.remove('show');return true}
+  for(const [p,bk] of [['resPg','rsBack'],['devPg','dvBack'],['plPg','plBack'],['newPg','nBack']])if(isOpen(p)){$(bk).click();return true}
   if(ex){ex=null;draw();return true}
+  if(!isOpen('home')){showHome();return true}
   return false;
 };
 let wl=null;
@@ -907,12 +1200,13 @@ function loadFB(){
 const liveUrl=()=>LIVE_HOST+'/?m='+liveUid;
 function livePush(){
   if(!AND||IS_VIEW||!liveOn||!fb||!liveUid)return;
+  if(!st.inns[0].length&&!st.go)return; // khaali purana match live nahi jata
   if(!st.code){assignCode();return}
   clearTimeout(pushT);
   pushT=setTimeout(()=>{
-    const db=fb.firestore(),s=JSON.stringify(st),t=fb.firestore.FieldValue.serverTimestamp();
-    db.collection('live').doc(liveUid).set({s,t}).catch(()=>{});
-    if(st.code)db.collection('codes').doc(st.code).set({uid:liveUid,mid:st.id,s,t}).catch(()=>{});
+    const db=fb.firestore(),s=JSON.stringify(st),t=fb.firestore.FieldValue.serverTimestamp(),un=umpName();
+    track(db.collection('live').doc(liveUid).set({s,t}));
+    if(st.code)track(db.collection('codes').doc(st.code).set({uid:liveUid,mid:st.id,s,t,un}));
   },700);
 }
 // Har naye match ka 4 digit code (jo pehle se kisi ka na ho)
@@ -923,16 +1217,24 @@ function assignCode(){
   const db=fb.firestore(),mid=st.id;let tries=0;
   const attempt=()=>{
     const c=String(1000+Math.floor(Math.random()*9000)),ref=db.collection('codes').doc(c);
-    return db.runTransaction(tx=>tx.get(ref).then(d=>{if(d.exists)throw 'taken';tx.set(ref,{uid:liveUid,mid,s:JSON.stringify(st),t:fb.firestore.FieldValue.serverTimestamp()})}))
+    return db.runTransaction(tx=>tx.get(ref).then(d=>{if(d.exists)throw 'taken';tx.set(ref,{uid:liveUid,mid,s:JSON.stringify(st),t:fb.firestore.FieldValue.serverTimestamp(),un:umpName()})}))
       .then(()=>{assigning=false;if(st.id!==mid)return;st.code=c;save();drawLive();if($('dlgLive').classList.contains('show'))openLive()})
       .catch(()=>{if(++tries<8)return attempt();assigning=false});
   };
   attempt();
 }
-function setLive(on){if(on)markUmpire();liveOn=on;try{localStorage.setItem('ubcLive',on?'1':'0')}catch(e){}drawLive();if(on)livePush()}
+const umpName=()=>{try{return(fb.auth().currentUser.displayName||'').split(' ')[0].slice(0,20)}catch(e){return''}};
+// Net ki halat: score server tak pahuncha ya nahi
+var pend=0,netBad=false,netT=null;
+function track(p){pend++;clearTimeout(netT);netT=setTimeout(()=>{if(pend>0)setNet(true)},5000);
+  p.then(()=>{if(--pend<=0){pend=0;clearTimeout(netT);setNet(false)}},()=>{pend=Math.max(0,pend-1)})}
+function setNet(b){if(b===netBad)return;netBad=b;drawLive();if(b&&liveOn)toast('Net nahi — score net aane par apne aap chala jayega');else if(!b&&liveOn)toast('Net aa gaya — score live hai')}
+addEventListener('offline',()=>{if(liveOn&&AND)setNet(true)});
+addEventListener('online',()=>{if(!pend)setNet(false)});
+function setLive(on){liveOn=on;try{localStorage.setItem('ubcLive',on?'1':'0')}catch(e){}drawLive();if(on)livePush()}
 function drawLive(){
-  const b=$('lvb'),on=IS_VIEW||(liveOn&&!!liveUid);
-  b.textContent=on?'● '+(st.code||'LIVE'):'Live';b.classList.toggle('on',on);
+  const b=$('lvb'),on=IS_VIEW||(liveOn&&!!liveUid),w=on&&!IS_VIEW&&netBad;
+  b.textContent=on?(w?'○ ':'● ')+(st.code||watchCode||VIEW_C||'LIVE'):'Live';b.classList.toggle('on',on&&!w);b.classList.toggle('wait',w);
 }
 function openLive(){
   const go=$('lvGo');$('lvN').textContent='';
@@ -953,7 +1255,7 @@ window.onSignIn=(token,err)=>{
     .then(r=>{liveUid=r.user.uid;setLive(true);openLive()})
     .catch(e=>{$('lvN').textContent='Login nahi hua: '+(e&&(e.code||e.message)||e)});
 };
-$('lvb').onclick=()=>{if(IS_VIEW){if(AND){$('wcIn').value=watchCode||'';$('wcN').textContent='';$('dlgCode').classList.add('show')}return}openLive()};
+$('lvb').onclick=()=>{if(IS_VIEW)return;openLive()};
 $('lvGo').onclick=()=>{
   if(!liveUid){$('lvN').textContent='Google account chunein…';try{AND.signIn()}catch(e){$('lvN').textContent='Login yahan nahi chalta'}}
   else if(!liveOn){setLive(true);openLive()}
@@ -963,7 +1265,7 @@ $('lvOff').onclick=()=>{setLive(false);$('dlgLive').classList.remove('show')};
 $('lvNo').onclick=()=>$('dlgLive').classList.remove('show');
 if(AND&&FB_CONFIG){
   document.body.classList.add('app');drawLive();
-  loadFB().then(()=>fb.auth().onAuthStateChanged(u=>{liveUid=u?u.uid:null;drawLive();if(u&&liveOn)livePush()})).catch(()=>{});
+  loadFB().then(()=>fb.auth().onAuthStateChanged(u=>{liveUid=u?u.uid:null;drawLive();if(u&&liveOn)livePush();if(isOpen('devPg'))drawCredits()})).catch(()=>{});
 }
 // Dekhne wale ke liye score dikhana (website ya app)
 function showDoc(d){
@@ -984,23 +1286,19 @@ if(IS_VIEW){
   }).catch(()=>{$('vst').textContent='Score load nahi hua — net check karein'});
 }
 
-// ---------- App me dekhne wala (umpire nahi) ----------
+// ---------- App me match dekhna (code se) ----------
 var unsubW=null,localSt=null,watchCode=null;
-function isUmpire(){try{if(localStorage.getItem('ubcUmpire')==='1')return true}catch(e){}return st.inns[0].length>0||st.cur===1}
-function markUmpire(){try{localStorage.setItem('ubcUmpire','1')}catch(e){}}
 function startWatch(code){
-  if(!AND||!FB_CONFIG)return;
+  if(!AND||!FB_CONFIG||!code)return;
   if(!IS_VIEW){localSt=st;IS_VIEW=true;document.body.classList.add('viewer');sBat=[];sBowl=null;wNewJ=null;renderStrips();ex=null}
-  watchCode=code||null;
+  watchCode=code;
   if(unsubW){unsubW();unsubW=null}
-  $('vst').textContent=code?'Match '+code+' khol rahe hain…':'Taaza live match dhoondh rahe hain…';
+  hideHome();
+  $('vst').textContent='Match '+code+' khul raha hai…';
   drawLive();
   loadFB().then(()=>{
-    const db=fb.firestore();
-    const q=code?db.collection('codes').doc(code):db.collection('codes').orderBy('t','desc').limit(1);
-    unsubW=q.onSnapshot(r=>{
-      const d=code?r:(r.empty?null:r.docs[0]);
-      if(!d||!d.exists){$('vst').textContent=code?'Ye match code nahi mila':'Abhi koi live match nahi';return}
+    unsubW=fb.firestore().collection('codes').doc(code).onSnapshot(d=>{
+      if(!d.exists){$('vst').textContent='Ye match code nahi mila';return}
       showDoc(d);
     },()=>{$('vst').textContent='Score load nahi hua — net check karein'});
   }).catch(()=>{$('vst').textContent='Score load nahi hua — net check karein'});
@@ -1009,25 +1307,342 @@ function stopWatch(){
   if(unsubW){unsubW();unsubW=null}
   IS_VIEW=false;document.body.classList.remove('viewer');
   if(localSt)st=localSt;localSt=null;watchCode=null;
-  markUmpire();$('sheet').classList.remove('show');draw();drawLive();startInn();
+  $('sheet').classList.remove('show');draw();drawLive();
 }
-$('wsw').onclick=stopWatch;
-$('sWatch').onclick=()=>{$('dlgSet').classList.remove('show');startWatch()};
-$('wcNo').onclick=()=>$('dlgCode').classList.remove('show');
-$('wcLatest').onclick=()=>{$('dlgCode').classList.remove('show');startWatch()};
-$('wcGo').onclick=()=>{const c=$('wcIn').value.trim();if(!/^\d{4}$/.test(c)){$('wcN').textContent='4 ank ka code daalein';return}$('dlgCode').classList.remove('show');startWatch(c)};
-if(AND&&FB_CONFIG&&!isUmpire())startWatch();
+const openCode=c=>{if(AND)startWatch(c);else location.href=location.pathname+'?c='+c};
 
-// Website ka home: 4 digit code daalo
-if(HOME_CODE){
-  $('cdPg').style.display='flex';
-  const go=()=>{const c=$('cdIn').value.trim();if(!/^\d{4}$/.test(c)){$('cdMsg').textContent='4 ank ka code daalein';return}location.href=location.pathname+'?c='+c};
-  $('cdGo').onclick=go;
-  $('cdIn').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+// ---------- Home ----------
+const APP_VER=(()=>{try{return AND&&AND.appVersion?AND.appVersion():''}catch(e){return''}})()||'1.3';
+const pgOpen=id=>$(id).classList.add('show'),pgClose=id=>$(id).classList.remove('show'),isOpen=id=>$(id).classList.contains('show');
+const LIVE_LIST=!!FB_CONFIG&&(!!AND||HOME_CODE);
+if(HOME_CODE)document.body.classList.add('web');
+if(!LIVE_LIST)document.body.classList.add('nofb');
+$('hVer').textContent='Umpire Malasar v'+APP_VER;
+function showHome(){
+  if(IS_VIEW&&!AND){location.href=location.pathname;return}
+  if(IS_VIEW)stopWatch();
+  if(micFor)D?.stop().catch(()=>{});
+  $('sheet').classList.remove('show');
+  drawResume();pgOpen('home');subLive();
+}
+function hideHome(){pgClose('home');unsubLive()}
+function drawResume(){
+  const el=$('hResume');
+  if(IS_VIEW||!st.inns[0].length){el.innerHTML='';return}
+  const fin=st.cur===1&&innDone(1);
+  const sc=i=>{const L=st.inns[i];return `${esc(bat(i))} ${runsOf(L)}/${wkOf(L)} <small>(${ovStr(legOf(L))})</small>`};
+  el.innerHTML=`<button class="rsm" id="hRes"><div class="a"><span>${fin?'Aakhri match · khatam':'Jaari match'}${st.code?' · Code '+esc(st.code):''}</span><b>${sc(0)}${st.cur===1?' · '+sc(1):''}</b></div><i>${fin?'Result':'Jaari rakhein'} →</i></button>`;
+}
+$('hResume').onclick=ev=>{if(!ev.target.closest('#hRes'))return;const fin=st.cur===1&&innDone(1);hideHome();draw();if(fin)showResult();else startInn()};
+$('hmb').onclick=()=>showHome();
+$('tStart').onclick=()=>openNew();
+$('tView').onclick=()=>{$('lvSec').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('hcIn').focus(),300)};
+const goCode=()=>{const c=$('hcIn').value.trim();if(!/^\d{4}$/.test(c)){$('hcN').textContent='4 ank ka code daalein';return}$('hcN').textContent='';$('hcIn').blur();openCode(c)};
+$('hcGo').onclick=goCode;
+$('hcIn').addEventListener('keydown',e=>{if(e.key==='Enter')goCode()});
+$('hPast').onclick=()=>{pv=null;plist=true;drawHist();$('sheet').classList.add('show')};
+$('hPl').onclick=()=>{plEd=-1;plDel=-1;$('plIn').value='';$('plAdd').textContent='Jodein';$('plN').textContent='';drawPl();pgOpen('plPg')};
+$('hDev').onclick=openDev;
+
+// Live matches ki list (pichhle 2 din ke)
+var unsubL=null,lvDocs=null,lvTick=null;
+function subLive(){
+  if(!LIVE_LIST||unsubL)return;
+  if(!lvDocs)$('lvList').innerHTML='<div class="empty">List aa rahi hai…</div>';
+  clearInterval(lvTick);lvTick=setInterval(()=>{if(lvDocs)drawLiveList()},30000);
+  loadFB().then(()=>{
+    if(!isOpen('home')||unsubL)return;
+    const db=fb.firestore(),since=fb.firestore.Timestamp.fromMillis(Date.now()-48*3600e3);
+    unsubL=db.collection('codes').where('t','>',since).orderBy('t','desc').limit(15).onSnapshot(
+      r=>{lvDocs=r.docs.map(d=>({c:d.id,...d.data()}));drawLiveList()},
+      ()=>{$('lvList').innerHTML='<div class="empty">List nahi aayi — net check karein</div>'});
+  }).catch(()=>{$('lvList').innerHTML='<div class="empty">List nahi aayi — net check karein</div>'});
+}
+function unsubLive(){if(unsubL){unsubL();unsubL=null}clearInterval(lvTick)}
+const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);if(m<1)return'abhi';if(m<60)return m+' min pehle';const h=Math.round(m/60);return h<24?h+' ghante pehle':Math.round(h/24)+' din pehle'};
+function drawLiveList(){
+  const rows=(lvDocs||[]).map(d=>{
+    let m;try{m=JSON.parse(d.s)}catch(e){return null}
+    if(!m||!Array.isArray(m.inns))return null;
+    for(const k of ['bn','bw','ob'])if(!Array.isArray(m[k]))m[k]=[[],[]];
+    const tm=d.t&&d.t.toMillis?d.t.toMillis():Date.now();
+    return withM(m,()=>{
+      const fin=st.cur===1&&innDone(1),live=!fin&&Date.now()-tm<20*60e3;
+      const sc=i=>{const L=st.inns[i];return `${runsOf(L)}/${wkOf(L)} <small>(${ovStr(legOf(L))})</small>`};
+      const l3=fin?result():st.cur===1?`${bat(1)} ko ${st.target-runsOf(st.inns[1])} run chahiye, ${tot()-legOf(st.inns[1])} ball me`:`${st.overs} over · 1st innings`;
+      const tag=live?'LIVE':fin?'KHATAM':'RUKA';
+      return{live,tm,html:`<button class="lc${fin?' done':''}" data-c="${esc(d.c)}"><div class="l1"><span class="bd${live?'':' off'}">${tag}</span><span>#${esc(d.c)}${d.un?' · '+esc(d.un):''}${st.so?' · Super over':''}${d.uid&&d.uid===liveUid?' · Aapka':''}</span><span class="tm">${ago(tm)}</span></div>`+
+        `<div class="l2${st.cur===1&&!fin?' dim':''}"><b>${esc(bat(0))}</b><span>${sc(0)}</span></div>`+
+        `<div class="l2${st.cur===0?' dim':''}"><b>${esc(bat(1))}</b><span>${st.cur===1?sc(1):'—'}</span></div><div class="l3">${esc(l3)}</div></button>`};
+    });
+  }).filter(Boolean);
+  rows.sort((a,b)=>(b.live-a.live)||(b.tm-a.tm));
+  const n=rows.filter(r=>r.live).length;
+  $('lvCnt').textContent=n?'· '+n:'';
+  $('lvList').innerHTML=rows.length?rows.map(r=>r.html).join(''):'<div class="empty">Abhi koi match nahi chal raha</div>';
+}
+$('lvList').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b)openCode(b.dataset.c)};
+
+// ---------- Naya match (toss ke saath) ----------
+let nf={mode:'fr',toss:null,ch:'bat'},nLast='nA';
+const tn=(id,d)=>$(id).value.trim()||d;
+function openNew(){
+  const b=st.so&&st.base?st.base:st;
+  nf={mode:st.mode||'fr',toss:null,ch:'bat'};
+  $('nA').value=b.teams[0]==='Team A'?'':b.teams[0];$('nB').value=b.teams[1]==='Team B'?'':b.teams[1];
+  $('nO').value=b.overs;$('nP').value=b.players;
+  $('nMic').checked=st.autoMic!==false;$('nMicRow').style.display=AND?'flex':'none';
+  const unfinished=st.inns[0].length&&!(st.cur===1&&innDone(1));
+  $('nN').textContent=unfinished?`Jaari match (${bat(0)} vs ${bat(1)}) Purane match me save ho jayega`:'';
+  const seen=new Set(),T=[];
+  for(const m of [st,...loadPast()])for(const t of (m.teams||[]))if(t&&!/^Team [AB]$/.test(t)&&!seen.has(low(t))&&T.length<8){seen.add(low(t));T.push(t)}
+  $('nTeams').innerHTML=T.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  nLast='nA';drawNew();pgOpen('newPg');
+}
+function drawNew(){
+  const A=tn('nA','Team A'),B=tn('nB','Team B');
+  $('nMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===nf.mode));
+  const [t0,t1]=$('nToss').querySelectorAll('button');t0.textContent=A;t1.textContent=B;
+  $('nToss').querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(nf.toss)===b.dataset.v));
+  $('nCh').querySelectorAll('button').forEach(b=>b.classList.toggle('on',nf.toss!=null&&b.dataset.v===nf.ch));
+  const w=nf.toss==null?null:[A,B][nf.toss],first=nf.toss==null?A:(nf.ch==='bat'?w:[A,B][1-nf.toss]);
+  $('nSum').innerHTML=(w?`${esc(w)} ne toss jeeta, ${nf.ch==='bat'?'batting':'bowling'} chuni.<br>`:'')+`<b>${esc(first)}</b> pehle batting karegi`;
+}
+$('nMode').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;nf.mode=b.dataset.v;if(nf.mode==='tr')$('nP').value=11;drawNew()};
+$('nToss').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;nf.toss=nf.toss===+b.dataset.v?null:+b.dataset.v;drawNew()};
+$('nCh').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;if(nf.toss==null){nf.toss=0}nf.ch=b.dataset.v;drawNew()};
+for(const id of ['nA','nB']){$(id).addEventListener('input',drawNew);$(id).addEventListener('focus',()=>nLast=id)}
+$('nTeams').onclick=ev=>{const b=ev.target.closest('[data-t]');if(!b)return;$(nLast).value=b.dataset.t;if(nLast==='nA'&&!$('nB').value)nLast='nB';drawNew()};
+document.querySelectorAll('.stp').forEach(w=>w.onclick=ev=>{const b=ev.target.closest('[data-d]');if(!b)return;const i=$(w.dataset.f),mn=+i.min,mx=+i.max;i.value=Math.min(mx,Math.max(mn,(parseInt(i.value,10)||mn)+(+b.dataset.d)));vib(15)});
+$('nBack').onclick=()=>pgClose('newPg');
+$('nGo').onclick=()=>{
+  const o=parseInt($('nO').value,10),p=parseInt($('nP').value,10);
+  if(!(o>=1&&o<=50)){$('nN').textContent='Overs 1 se 50 tak';return}
+  if(!(p>=2&&p<=11)){$('nN').textContent='Player 2 se 11 tak';return}
+  const A=tn('nA','Team A'),B=tn('nB','Team B');
+  if(low(A)===low(B)){$('nN').textContent='Dono team ke naam alag rakhein';return}
+  const first=nf.toss==null?0:(nf.ch==='bat'?nf.toss:1-nf.toss);
+  archive();
+  st=fresh({mode:nf.mode,overs:o,players:p,teams:first===0?[A,B]:[B,A],autoMic:$('nMic').checked});
+  st.go=1;if(nf.toss!=null)st.toss={w:[A,B][nf.toss],c:nf.ch};
+  ex=null;pgClose('newPg');hideHome();draw();startInn();
+};
+function tossTxt(){return st.toss?`Toss: ${st.toss.w} (${st.toss.c==='bat'?'batting':'bowling'} chuni)`:''}
+
+// ---------- Khiladi list ----------
+let plEd=-1,plDel=-1;
+const EDI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.2V21h3.8L17.8 10l-3.8-3.8zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8z"/></svg>';
+function drawPl(){
+  const R=getRoster();$('plCnt').textContent=R.length?R.length+' naam':'';
+  $('plList').innerHTML=R.length?R.map((n,i)=>`<div class="pr" data-i="${i}"><span class="i">${i+1}</span><span class="n">${esc(n)}</span><button data-a="ed" aria-label="Badlein">${EDI}</button><button data-a="del" class="${plDel===i?'cf':''}" aria-label="Hatayein">${plDel===i?'Hatao':'×'}</button></div>`).join(''):'<div class="empty">Abhi koi naam nahi</div>';
+}
+function plSave(){
+  const v=clean($('plIn').value);if(!v)return;
+  const R=getRoster(),dup=R.findIndex(n=>low(n)===low(v));
+  if(dup>=0&&dup!==plEd){$('plN').textContent=v+' pehle se hai';return}
+  if(plEd>=0)R[plEd]=v;else R.push(v);
+  setRoster(R);plEd=-1;plDel=-1;$('plIn').value='';$('plAdd').textContent='Jodein';$('plN').textContent='';drawPl();vib(20);
+}
+$('plAdd').onclick=plSave;
+$('plIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();plSave()}});
+$('plList').onclick=ev=>{
+  const b=ev.target.closest('[data-a]'),r=ev.target.closest('[data-i]');if(!b||!r)return;
+  const i=+r.dataset.i,R=getRoster();
+  if(b.dataset.a==='ed'){plEd=i;plDel=-1;$('plIn').value=R[i];$('plAdd').textContent='Save';$('plIn').focus();drawPl()}
+  else if(plDel===i){R.splice(i,1);setRoster(R);plDel=-1;plEd=-1;$('plAdd').textContent='Jodein';drawPl()}
+  else{plDel=i;drawPl()}
+};
+$('plMic').onclick=()=>{
+  if(micFor==='pl'){D?.stop().catch(()=>{});return}
+  if(listen('pl',t=>{$('plIn').value=t;$('plMic').classList.remove('on');plSave()},x=>{$('plIn').value=x}))$('plMic').classList.add('on');
+  else $('plIn').focus();
+};
+$('plBack').onclick=()=>{pgClose('plPg');if(micFor==='pl')D?.stop().catch(()=>{})};
+
+// ---------- Result ----------
+function stars(){
+  let tb=null,tw=null;
+  for(const i of (st.cur===1?[0,1]:[0])){
+    replay(st.inns[i]).bats.forEach((p,k)=>{if(p.in&&(p.b||p.r)&&(!tb||p.r>tb.r||(p.r===tb.r&&p.b<tb.b)))tb={n:bName(i,k),r:p.r,b:p.b,out:p.out}});
+    bowlStats(i).B.forEach((S,j)=>{if(S.b&&(!tw||S.w>tw.w||(S.w===tw.w&&S.r<tw.r)))tw={n:wName(i,j),w:S.w,r:S.r,b:S.b}});
+  }
+  return{tb,tw};
+}
+function showResult(){
+  if(IS_VIEW)return;
+  const fin=st.cur===1&&innDone(1);
+  $('rTxt').textContent=fin?result():'Match abhi chal raha hai';
+  $('rSub').textContent=[st.so?'Super over':st.overs+' over',st.date,st.code?'Code '+st.code:'',tossTxt()].filter(Boolean).join(' · ');
+  $('rInn').innerHTML=(st.cur===1?[0,1]:[0]).map(i=>{const L=st.inns[i];return `<div class="rinn"><b>${esc(bat(i))}</b><span><b>${runsOf(L)}/${wkOf(L)}</b> <small>(${ovStr(legOf(L))} ov)</small></span></div>`}).join('');
+  const {tb,tw}=stars();
+  $('rStar').innerHTML=`<div><span>Top batsman</span><b>${tb?esc(tb.n):'—'}</b><em>${tb?`${tb.r}${tb.out?'':'*'} (${tb.b})`:''}</em></div><div><span>Top bowler</span><b>${tw?esc(tw.n):'—'}</b><em>${tw?`${tw.w}/${tw.r} (${ovStr(tw.b)})`:''}</em></div>`;
+  $('rSuper').style.display=isTie()?'block':'none';
+  $('sheet').classList.remove('show');pgOpen('resPg');
+}
+$('rsBack').onclick=()=>pgClose('resPg');
+$('rPhoto').onclick=()=>sharePhoto();
+$('rCopy').onclick=()=>openCopy();
+$('rCard').onclick=()=>{pgClose('resPg');$('hb').click()};
+$('rNew').onclick=()=>{pgClose('resPg');openNew()};
+$('rSuper').onclick=()=>{pgClose('resPg');startSuper()};
+
+// ---------- Scorecard ki photo (WhatsApp ke liye) ----------
+function scoreCanvas(){
+  const W=1080,P=48,F='Outfit,system-ui,sans-serif',RH=54;
+  const c=document.createElement('canvas');c.width=W;c.height=5000;const x=c.getContext('2d');
+  const font=(w,s)=>x.font=`${w} ${s}px ${F}`;
+  const fit=(t,max)=>{t=String(t);if(x.measureText(t).width<=max)return t;while(t.length>1&&x.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
+  const txt=(t,X,Y,col,al='left')=>{x.fillStyle=col;x.textAlign=al;x.fillText(t,X,Y)};
+  x.fillStyle='#fff';x.fillRect(0,0,W,5000);
+  const g=x.createLinearGradient(0,0,W,230);g.addColorStop(0,'#00a881');g.addColorStop(1,'#007a5e');
+  x.fillStyle=g;x.fillRect(0,0,W,230);
+  font(700,24);x.letterSpacing='4px';txt('UMPIRE MALASAR',P,62,'rgba(255,255,255,.75)');x.letterSpacing='0px';
+  let fs=58;font(800,fs);const title=`${bat(0)} vs ${bat(1)}`;while(fs>34&&x.measureText(title).width>W-2*P){fs-=2;font(800,fs)}
+  txt(fit(title,W-2*P),P,138,'#fff');
+  font(600,28);txt([st.so?'Super over':st.overs+' over',st.date,st.code?'Code '+st.code:''].filter(Boolean).join('  ·  '),P,192,'rgba(255,255,255,.88)');
+  let y=230;
+  const fin=st.cur===1&&innDone(1);
+  const band=fin?result():st.cur===1?`${bat(1)} ko ${st.target-runsOf(st.inns[1])} run chahiye, ${tot()-legOf(st.inns[1])} ball me`:'1st innings chal rahi hai';
+  x.fillStyle=fin?'#fff4e0':'#eef6ff';x.fillRect(0,y,W,st.toss?124:96);
+  font(800,38);txt(fit(band,W-2*P),P,y+60,fin?'#8a3c00':'#1d4f91');
+  if(st.toss){font(600,24);txt(fit(tossTxt(),W-2*P),P,y+100,'#6b7280')}
+  y+=(st.toss?124:96)+28;
+  const cols=[W-P-400,W-P-310,W-P-220,W-P-130,W-P];
+  const row=(cells,Y,col,bold)=>cells.forEach((v,i)=>{font(i===0&&bold?800:600,28);txt(String(v),cols[i],Y,col,'right')});
+  const line=Y=>{x.fillStyle='#e5e7eb';x.fillRect(P,Y,W-2*P,2)};
+  for(const i of (st.cur===1?[0,1]:[0])){
+    const L=st.inns[i],R=replay(L),n=legOf(L);
+    x.fillStyle='#f3f5f4';x.fillRect(P,y,W-2*P,80);
+    x.fillStyle='#009170';x.fillRect(P,y,8,80);
+    font(800,36);txt(fit(bat(i),560),P+28,y+53,'#1f2a24');
+    font(800,44);const sc=`${runsOf(L)}/${wkOf(L)}`;txt(sc,W-P-24,y+56,'#1f2a24','right');
+    const sw=x.measureText(sc).width;font(600,26);txt(`(${ovStr(n)} ov)`,W-P-36-sw,y+55,'#6b7280','right');
+    y+=80+44;
+    font(700,22);txt('BATTER',P,y,'#6b7280');['R','B','4s','6s','SR'].forEach((h,k)=>txt(h,cols[k],y,'#6b7280','right'));
+    y+=16;line(y);
+    R.bats.forEach((p,k)=>{if(!p.in)return;y+=RH;
+      const nm=bName(i,k),named=!!st.bn[i][k];font(named?700:600,29);
+      const tag=p.out?'':p.ret?' (ret)':' *';
+      txt(fit(nm+tag,cols[0]-P-60),P,y-14,named?'#1f2a24':'#6b7280');
+      row([p.r,p.b,p.f4,p.f6,p.b?(p.r*100/p.b).toFixed(1):'0.0'],y-14,'#1f2a24',true);
+      line(y);
+    });
+    const sumT=f=>L.reduce((a,e)=>a+f(e),0);
+    const xb=sumT(e=>e.t==='b'?e.r:0),xl=sumT(e=>e.t==='lb'?e.r:0),xw=sumT(e=>e.t==='wd'||((e.t==='ro'||e.t==='w')&&e.x==='wd')?e.r:0),xn=sumT(e=>e.t==='nb'||(e.t==='ro'&&e.x==='nb')?1:0);
+    y+=46;font(600,25);txt(`Extras ${xb+xl+xw+xn}  (b ${xb}, lb ${xl}, w ${xw}, nb ${xn})`,P,y,'#6b7280');
+    txt(`RR ${n?(runsOf(L)*6/n).toFixed(2):'0.00'}`,W-P,y,'#6b7280','right');
+    const B=bowlStats(i).B.map((S,j)=>({S,j})).filter(o=>o.S.b||o.S.r);
+    if(B.length){
+      y+=58;font(700,22);txt('BOWLER',P,y,'#6b7280');['O','M','R','W','ECO'].forEach((h,k)=>txt(h,cols[k],y,'#6b7280','right'));
+      y+=16;line(y);
+      B.forEach(({S,j})=>{y+=RH;const named=!!st.bw[i][j];font(named?700:600,29);
+        txt(fit(wName(i,j),cols[0]-P-60),P,y-14,named?'#1f2a24':'#6b7280');
+        const cells=[ovStr(S.b),S.m,S.r,S.w,S.b?(S.r*6/S.b).toFixed(2):'-'];
+        cells.forEach((v,k)=>{font(k===3?800:600,28);txt(String(v),cols[k],y-14,k===3&&S.w>0?'#d93a2b':'#1f2a24','right')});
+        line(y)});
+    }
+    y+=56;
+  }
+  x.fillStyle='#009170';x.fillRect(0,y,W,72);
+  font(700,26);txt('Umpire Malasar',P,y+46,'#fff');
+  font(600,22);txt('godaramalasar.github.io/umpire',W-P,y+46,'rgba(255,255,255,.85)','right');
+  y+=72;
+  const o=document.createElement('canvas');o.width=W;o.height=y;o.getContext('2d').drawImage(c,0,0);
+  return o;
+}
+async function sharePhoto(m){
+  try{await Promise.all([document.fonts.load('800 40px Outfit'),document.fonts.load('600 28px Outfit'),document.fonts.load('700 28px Outfit')])}catch(e){}
+  const c=m?withM(m,scoreCanvas):scoreCanvas();
+  const txt=m?withM(m,()=>`${bat(0)} vs ${bat(1)}`):`${bat(0)} vs ${bat(1)}`;
+  vib(30);
+  if(AND&&typeof AND.shareImage==='function'){try{AND.shareImage(c.toDataURL('image/png').split(',')[1],txt)}catch(e){toast('Photo share nahi hui')}return}
+  c.toBlob(async b=>{
+    if(!b)return;const f=new File([b],'scorecard.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt});return}catch(e){if(e.name==='AbortError')return}}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='scorecard.png';document.body.appendChild(a);a.click();a.remove();
+    toast('Photo download ho gayi');
+  },'image/png');
 }
 
-draw();startInn();
-if(IS_VIEW)$('vst').textContent='Live score load ho raha hai…';
+// ---------- Developer ----------
+const DEV_T=[
+  ['p','$ '],['k','whoami\n'],['','harman_godara · Android developer\n'],
+  ['p','$ '],['k','cat stack.txt\n'],['','Kotlin 2.2 · Android SDK 35 · Gradle 8.14\nWebView hybrid · JavaScript ES2022\nFirebase Auth · Cloud Firestore (Delhi)\n'],
+  ['p','$ '],['k','./umpire --status\n'],['o','✔ '],['',`release v${APP_VER} · signed · R8\n`],['o','✔ '],['','live sync: realtime < 1s\n'],['o','✔ '],['','voice input: hi-IN\n'],
+  ['p','$ '],['m','_']
+];
+let dvTm=null;
+function openDev(){
+  $('dvV').textContent=APP_VER;pgOpen('devPg');$('devPg').scrollTop=0;drawCredits();subCredits();
+  clearTimeout(dvTm);const pre=$('dvT');
+  const all=DEV_T.map(([c,t])=>[c,t]);let seg=0,ch=0;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paint=(done)=>{let h='';for(let i=0;i<all.length;i++){const [c,t]=all[i];if(c==='m')continue;const part=i<seg?t:i===seg?t.slice(0,ch):'';if(!part)continue;h+=c?`<span class="${c}">${esc(part)}</span>`:esc(part)}pre.innerHTML=h+'<span class="cur"></span>'};
+  if(reduce){seg=all.length;paint();return}
+  const step=()=>{if(!isOpen('devPg'))return;if(seg>=all.length){paint();return}
+    const t=all[seg][1];if(all[seg][0]==='m'){seg++;step();return}
+    ch+=all[seg][0]==='k'?1:3;if(ch>=t.length){seg++;ch=0}
+    paint();dvTm=setTimeout(step,all[seg]&&all[seg][0]==='k'?55:14)};
+  step();
+}
+$('dvBack').onclick=()=>{pgClose('devPg');unsubCredits()};
+
+// ---------- Credits (sirf developer jod/hata sakta hai, sabko dikhta hai) ----------
+const ADMIN_UID='J814bRjTLXhkCj0nJozClgU3o3q1';
+var unsubC=null,crDocs=[],crPhoto='',crDel=null,crDelT=null;
+const isAdmin=()=>!!AND&&!!liveUid&&liveUid===ADMIN_UID;
+const okImg=d=>typeof d==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d);
+function subCredits(){
+  if(!FB_CONFIG||unsubC)return;
+  loadFB().then(()=>{
+    if(!isOpen('devPg')||unsubC)return;
+    unsubC=fb.firestore().collection('credits').orderBy('t','asc').onSnapshot(r=>{crDocs=r.docs.map(d=>({id:d.id,...d.data()}));drawCredits()},()=>{});
+  }).catch(()=>{});
+}
+function unsubCredits(){if(unsubC){unsubC();unsubC=null}}
+function drawCredits(){
+  const ad=isAdmin();
+  $('crSec').style.display=(crDocs.length||ad)?'block':'none';
+  $('crForm').style.display=ad?'flex':'none';
+  $('crList').innerHTML=crDocs.map(c=>`<div class="cr" data-id="${esc(c.id)}">${okImg(c.p)?`<span class="av"><img src="${c.p}" alt=""></span>`:`<span class="av">${esc(String(c.n||'?').trim().charAt(0).toUpperCase()||'?')}</span>`}<p><b>${esc(c.n||'')}</b><span>${esc(c.h||'')}</span></p>${ad?`<button data-a="del" class="${crDel===c.id?'cf':''}">${crDel===c.id?'Pakka?':'Hatao'}</button>`:''}</div>`).join('');
+}
+function drawAv(){$('crAv').innerHTML=crPhoto?`<img src="${crPhoto}" alt="">`:'?';$('crX').style.display=crPhoto?'':'none'}
+window.onPhoto=d=>{if(okImg(d)){crPhoto=d;drawAv();$('crMsg').textContent='Photo lag gayi'}else if(d)$('crMsg').textContent='Photo nahi aayi'};
+function pickPhoto(k){
+  if(AND&&typeof AND.pickPhoto==='function'){AND.pickPhoto(k);return}
+  const f=$('crFile');if(k==='camera')f.setAttribute('capture','environment');else f.removeAttribute('capture');f.value='';f.click();
+}
+$('crFile').onchange=()=>{
+  const file=$('crFile').files[0];if(!file)return;
+  const img=new Image();img.onload=()=>{const W=img.naturalWidth,H=img.naturalHeight,m=Math.min(W,H),c=document.createElement('canvas');c.width=c.height=192;
+    c.getContext('2d').drawImage(img,(W-m)/2,(H-m)/2,m,m,0,0,192,192);URL.revokeObjectURL(img.src);window.onPhoto(c.toDataURL('image/jpeg',.82))};
+  img.src=URL.createObjectURL(file);
+};
+$('crG').onclick=()=>pickPhoto('gallery');
+$('crC').onclick=()=>pickPhoto('camera');
+$('crX').onclick=()=>{crPhoto='';drawAv()};
+$('crAdd').onclick=()=>{
+  if(!isAdmin()||!fb)return;
+  const n=$('crN').value.replace(/\s+/g,' ').trim().slice(0,30),h=$('crH').value.replace(/\s+/g,' ').trim().slice(0,140);
+  if(!n){$('crMsg').textContent='Naam daalein';$('crN').focus();return}
+  const b=$('crAdd');b.disabled=true;$('crMsg').textContent='Jod rahe hain…';
+  const doc={n,h,t:fb.firestore.FieldValue.serverTimestamp(),uid:liveUid};if(crPhoto)doc.p=crPhoto;
+  fb.firestore().collection('credits').add(doc).then(()=>{
+    $('crN').value='';$('crH').value='';crPhoto='';drawAv();$('crMsg').textContent='Jud gaya — sabko dikh raha hai';vib(30);
+  }).catch(e=>{$('crMsg').textContent='Nahi juda: '+(e&&(e.code||e.message)||e)}).finally(()=>{b.disabled=false});
+};
+$('crList').onclick=ev=>{
+  const b=ev.target.closest('[data-a=del]'),r=ev.target.closest('[data-id]');if(!b||!r||!isAdmin())return;
+  const id=r.dataset.id;clearTimeout(crDelT);
+  if(crDel===id){crDel=null;fb.firestore().collection('credits').doc(id).delete().then(()=>toast('Credit hata diya')).catch(e=>toast('Nahi hata: '+(e.code||e)))}
+  else{crDel=id;crDelT=setTimeout(()=>{crDel=null;drawCredits()},3000)}
+  drawCredits();
+};
+$('dvGh').onclick=()=>{const u='https://github.com/godaramalasar';if(AND&&typeof AND.openUrl==='function')AND.openUrl(u);else window.open(u,'_blank','noopener')};
+
+draw();
+if(IS_VIEW){pgClose('home');$('vst').textContent='Live score load ho raha hai…'}
+else showHome();
 }
 </script>
 </body>
