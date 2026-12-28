@@ -341,6 +341,14 @@ table.sc{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:6px;ta
 .hn button{height:54px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .hn svg{width:20px;height:20px;fill:var(--grn)}
 .ver{text-align:center;font-size:11px;color:var(--mut);margin-top:14px}
+.acc{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px}
+.acc p{flex:1;margin:0;min-width:0}.acc b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc p span{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc .ai{flex:none;width:30px;height:30px;border-radius:50%;background:var(--grn);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden}
+.acc .ai img{width:100%;height:100%;object-fit:cover}
+.acc button{flex:none;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-weight:700;font-size:12px}
+.acc button.g{background:var(--grn);border-color:var(--grn);color:#fff}
+#hAcc:empty,.nofb #hAcc,.web #hAcc{display:none}
 .web #hResume,.web .tiles,.web #hPl,.web #hPast,.nofb #tView,.nofb #lvSec{display:none}
 .nofb .tiles{grid-template-columns:1fr}.web .hn{grid-template-columns:1fr}
 .fl{font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.5px}
@@ -379,59 +387,36 @@ input.tx{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;b
 .rbt button{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-weight:700;font-size:14px}
 .rbt .wa{grid-column:span 2;height:48px;border:0;background:#25a35a;color:#fff;font-size:16px}
 .rbt .so{grid-column:span 2;border:0;background:var(--acc);color:#fff}
-/* Developer page: hamesha dark, technical */
-.dev{background:#060d14;color:#c6d4df}
-.dev::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 50% at 50% 0,#0d3b2e 0,transparent 70%),linear-gradient(#ffffff07 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/22px 22px}
-.dev .pw{position:relative}
-.dev .ph b{color:#e8f2ea}.dev .ic{background:#0d1a24;border-color:#1c3242;color:#d7e6f0}
-.dvh{text-align:center;padding:6px 0 14px}
-.ring{position:relative;width:136px;height:136px;margin:0 auto}
-.ring::before,.ring::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#00e0a4,#1d6fd8,#a855f7,#f2c230,#00e0a4);animation:spin 5s linear infinite}
-.ring::after{inset:-10px;filter:blur(16px);opacity:.4}
-.ring img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;border:3px solid #060d14;z-index:1;object-fit:cover;background:#0a141d}
-@keyframes spin{to{transform:rotate(360deg)}}
-.dvh h2{margin:14px 0 4px;font-size:25px;font-weight:800;color:#fff;letter-spacing:.3px}
-.role{display:inline-flex;align-items:center;gap:6px;font:700 12px ui-monospace,Menlo,monospace;color:#00e0a4;padding:3px 8px;border:1px solid #00e0a455;border-radius:3px;background:#00e0a412}
-.role i{width:7px;height:7px;border-radius:50%;background:#00e0a4;box-shadow:0 0 8px #00e0a4;animation:pl 1.4s infinite}
-.loc{font-size:12px;color:#7d93a3;margin-top:6px}
-.term{border:1px solid #1c3242;border-radius:6px;background:#0a141dee;overflow:hidden;margin-bottom:10px}
-.term .tb{display:flex;align-items:center;gap:5px;padding:6px 8px;background:#0f1c27;border-bottom:1px solid #1c3242;font:11px ui-monospace,Menlo,monospace;color:#7d93a3}
-.term .tb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
-.term .tb span{margin-inline-start:6px}
-.term pre{margin:0;padding:10px;min-height:252px;font:12px/1.6 ui-monospace,Menlo,'Cascadia Mono',monospace;color:#c6d4df;white-space:pre-wrap;user-select:text}
-.term .p{color:#00e0a4}.term .k{color:#7aa2ff}.term .o{color:#f2c230}.term .m{color:#7d93a3}
-.cur{display:inline-block;width:7px;height:13px;background:#00e0a4;vertical-align:-2px;animation:pl 1s steps(1) infinite}
-.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.kv div{border:1px solid #1c3242;border-radius:4px;padding:6px 4px;background:#0a141dee;text-align:center}
-.kv b{display:block;font:800 15px ui-monospace,Menlo,monospace;color:#fff}.kv span{font-size:10px;color:#7d93a3;text-transform:uppercase;letter-spacing:.5px}
-.dsec{font:700 11px ui-monospace,Menlo,monospace;color:#00e0a4;letter-spacing:1.5px;text-transform:uppercase;margin:16px 0 6px;display:flex;align-items:center;gap:8px}
-.dsec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#1c3242,transparent)}
-.arch{border:1px solid #1c3242;border-radius:6px;background:#0a141dee;padding:6px 4px}
-.arch svg{width:100%;display:block;font-family:ui-monospace,Menlo,monospace}
-.flow{stroke-dasharray:4 6;animation:fl .8s linear infinite}@keyframes fl{to{stroke-dashoffset:-20}}
-.stk{display:flex;flex-wrap:wrap;gap:5px}
-.stk span{font:600 11.5px ui-monospace,Menlo,monospace;padding:3px 7px;border:1px solid #1c3242;border-radius:3px;background:#0a141dee;color:#c6d4df}
-.stk span b{color:#00e0a4}
-.apl{border:1px solid #1c3242;border-radius:6px;background:#0a141dee}
-.apl div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid #1c3242}.apl div:last-child{border:0}
-.apl em{flex:none;width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:800 11px ui-monospace,Menlo,monospace;font-style:normal;color:#060d14}
-.apl b{display:block;font-size:14px;color:#fff;line-height:1.2}.apl span{font-size:12px;color:#7d93a3}
-.gh{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:1px solid #1c3242;border-radius:6px;background:#0f1c27;color:#fff;font-weight:700;font-size:14px}
-.gh svg{width:18px;height:18px;fill:#fff}
-.cr{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border:1px solid #1c3242;border-radius:6px;background:#0a141dee}
-.av{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid #f2c230;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#1d4f91;color:#fff;font-weight:800;font-size:20px;overflow:hidden}
+/* Developer page: saaf, app ke Day/Night rang me */
+.dvh{text-align:center;padding:4px 0 10px}
+.ring{width:112px;height:112px;margin:0 auto;border-radius:50%;padding:3px;background:var(--grn)}
+.ring img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover;border:3px solid var(--bg);background:var(--soft)}
+.dvh h2{margin:10px 0 2px;font-size:22px;font-weight:800;color:var(--head)}
+.dvh .role{font-size:14px;font-weight:700;color:var(--grn)}
+.dvh .loc{font-size:12px;color:var(--mut);margin-top:2px}
+.dsec{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 6px}
+.stk{display:flex;flex-wrap:wrap;gap:5px;min-height:96px;align-content:flex-start}
+.stk span{font-size:13px;font-weight:600;padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);animation:tk .22s ease-out both}
+@keyframes tk{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.08);border-color:var(--grn)}100%{transform:scale(1)}}
+.apl{border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.apl>div{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line)}.apl>div:last-child{border:0}
+.apl img{flex:none;width:36px;height:36px;border-radius:9px}
+.apl b{display:block;font-size:14px;line-height:1.2}.apl span{display:block;font-size:12px;color:var(--mut)}
+.apl small{font-size:11px;font-weight:700;color:var(--grn);margin-inline-start:4px}
+.cr{display:flex;align-items:center;gap:10px;padding:7px 10px;margin-bottom:6px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.av{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid #e0a82e;display:flex;align-items:center;justify-content:center;background:var(--blu);color:#fff;font-weight:800;font-size:18px;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
-.cr p{flex:1;margin:0}.cr b{display:block;color:#fff;font-size:15px;line-height:1.25}.cr p span{display:block;font-size:12.5px;color:#9fb3c2;line-height:1.35}
-.cr button{flex:none;height:30px;padding:0 10px;border:1px solid #1c3242;border-radius:4px;background:#0f1c27;color:#c6d4df;font-size:12px;font-weight:700}
-.cr button.cf{background:#d93a2b;border-color:#d93a2b;color:#fff}
-.crf{border:1px solid #1c3242;border-radius:6px;background:#0a141dee;padding:10px;display:flex;flex-direction:column;gap:8px}
-.crf>b{color:#fff;font-size:15px}
-.dev input.tx{background:#060d14;border-color:#1c3242;color:#fff}
+.cr p{flex:1;margin:0}.cr b{display:block;font-size:15px;line-height:1.25}.cr p span{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.cr button{flex:none;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-size:12px;font-weight:700}
+.cr button.cf{background:var(--red);border-color:var(--red);color:#fff}
+.crf{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:8px}
+.crf>b{font-size:15px}
 .crp{display:flex;align-items:center;gap:8px}
-.crp button{height:34px;padding:0 12px;border:1px solid #1c3242;border-radius:4px;background:#0f1c27;color:#e8f2ea;font-weight:700;font-size:13px}
+.crp button{height:34px;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-weight:700;font-size:13px}
 .crf .big1{margin-top:0;height:44px;font-size:15px}
-.crf .note{color:#7d93a3}
-.dfoot{text-align:center;font:11px ui-monospace,Menlo,monospace;color:#4f6676;margin-top:14px}
+.dver{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:14px}
+.dver b{font-weight:800;color:var(--grn)}
+.dfoot{text-align:center;font-size:11px;color:var(--mut);margin-top:12px}
 </style>
 
 <div class="pg show" id="home"><div class="pw">
@@ -440,14 +425,15 @@ input.tx{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;b
 <div class="ht"><b>Umpire Malasar</b><span>Cricket scorer · Live score</span></div>
 <button class="thm" id="thm" aria-label="Day / Night"></button>
 </header>
+<div id="hAcc"></div>
 <div id="hResume"></div>
 <div class="tiles">
-<button class="tile" id="tStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l6 4.5z"/></svg><div><b>Match shuru karein</b><span>Naya match, toss ke saath</span></div></button>
-<button class="tile vw" id="tView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><div><b>Match dekhein</b><span>Live score, code se</span></div></button>
+<button class="tile" id="tStart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l6 4.5z"/></svg><div><b>Match shuru kare</b><span>Naya match</span></div></button>
+<button class="tile vw" id="tView"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><div><b>Match dekhe</b><span>Live score, code se</span></div></button>
 </div>
 <section id="lvSec">
 <div class="sh2"><i class="ld"></i>Live matches <span id="lvCnt"></span></div>
-<div class="cbx"><input id="hcIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 ank ka match code" aria-label="Match code"><button id="hcGo">Dekhein</button></div>
+<div class="cbx"><input id="hcIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 digit ka match code" aria-label="Match code"><button id="hcGo">Dekhe</button></div>
 <div class="note" id="hcN" style="min-height:0"></div>
 <div id="lvList"></div>
 </section>
@@ -470,14 +456,20 @@ input.tx{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;b
 <div><div class="fl">Overs</div><div class="stp" data-f="nO"><button data-d="-1">−</button><input id="nO" type="number" inputmode="numeric" min="1" max="50"><button data-d="1">+</button></div></div>
 <div><div class="fl">Player (har team)</div><div class="stp" data-f="nP"><button data-d="-1">−</button><input id="nP" type="number" inputmode="numeric" min="2" max="11"><button data-d="1">+</button></div></div>
 </div>
+<div id="nFr">
+<div class="fl">Pehle batting kaun karegi?</div>
+<div class="seg" id="nFirst"><button data-v="0"></button><button data-v="1"></button></div>
+</div>
+<div id="nTr">
 <div class="fl">Toss kisne jeeta?</div>
 <div class="seg" id="nToss"><button data-v="0"></button><button data-v="1"></button></div>
 <div class="fl">Toss jeet kar chuna</div>
 <div class="seg" id="nCh"><button data-v="bat">Batting</button><button data-v="bowl">Bowling</button></div>
 <div class="tsum" id="nSum"></div>
+</div>
 <label class="ck" id="nMicRow"><input type="checkbox" id="nMic">Naye batsman par auto mic</label>
 <div class="note" id="nN"></div>
-<button class="big1" id="nGo">Match shuru karein</button>
+<button class="big1" id="nGo">Match shuru kare</button>
 </div></div>
 
 <div class="pg" id="plPg"><div class="pw">
@@ -502,65 +494,38 @@ input.tx{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;b
 </div>
 </div></div>
 
-<div class="pg dev" id="devPg"><div class="pw">
+<div class="pg" id="devPg"><div class="pw">
 <div class="ph"><button class="ic" id="dvBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><b>Developer</b></div>
 <div class="dvh">
 <div class="ring"><img id="dvImg" alt="Harman Godara" src="dev.jpg"></div>
 <h2>Harman Godara</h2>
-<div class="role"><i></i>Android Developer</div>
+<div class="role">Android Developer</div>
 <div class="loc">Malasar · Bikaner · Rajasthan</div>
 </div>
-<div class="term"><div class="tb"><i></i><i></i><i></i><span>harman@malasar: ~</span></div><pre id="dvT"></pre></div>
-<div class="kv"><div><b id="dvV">1.3</b><span>Version</span></div><div><b>&lt;1s</b><span>Live sync</span></div><div><b>8.0+</b><span>Android</span></div><div><b>hi-IN</b><span>Voice</span></div></div>
-<div class="dsec">Architecture</div>
-<div class="arch"><svg viewBox="0 0 320 132" aria-label="Umpire app se Firestore se viewers tak score jata hai">
-<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8z" fill="#00e0a4"/></marker></defs>
-<text x="160" y="14" fill="#7d93a3" font-size="9" text-anchor="middle">REALTIME SYNC · &lt; 1 SEC</text>
-<rect x="6" y="28" width="90" height="54" rx="4" fill="#0f1c27" stroke="#00e0a4"/>
-<text x="51" y="48" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">UMPIRE APP</text>
-<text x="51" y="62" fill="#7d93a3" font-size="8" text-anchor="middle">Kotlin + WebView</text>
-<text x="51" y="74" fill="#7d93a3" font-size="8" text-anchor="middle">offline queue</text>
-<rect x="115" y="28" width="90" height="54" rx="4" fill="#0f1c27" stroke="#f2c230"/>
-<text x="160" y="48" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">FIRESTORE</text>
-<text x="160" y="62" fill="#7d93a3" font-size="8" text-anchor="middle">asia-south2</text>
-<text x="160" y="74" fill="#7d93a3" font-size="8" text-anchor="middle">Delhi region</text>
-<rect x="224" y="28" width="90" height="54" rx="4" fill="#0f1c27" stroke="#7aa2ff"/>
-<text x="269" y="48" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">VIEWERS</text>
-<text x="269" y="62" fill="#7d93a3" font-size="8" text-anchor="middle">App · Web</text>
-<text x="269" y="74" fill="#7d93a3" font-size="8" text-anchor="middle">no login</text>
-<path class="flow" d="M97 55h16" stroke="#00e0a4" stroke-width="2" marker-end="url(#ah)"/>
-<path class="flow" d="M206 55h16" stroke="#00e0a4" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="6" y="96" width="90" height="26" rx="4" fill="none" stroke="#1c3242"/><text x="51" y="113" fill="#c6d4df" font-size="8" text-anchor="middle">Google Sign-In</text>
-<rect x="115" y="96" width="90" height="26" rx="4" fill="none" stroke="#1c3242"/><text x="160" y="113" fill="#c6d4df" font-size="8" text-anchor="middle">Owner-only write</text>
-<rect x="224" y="96" width="90" height="26" rx="4" fill="none" stroke="#1c3242"/><text x="269" y="113" fill="#c6d4df" font-size="8" text-anchor="middle">Read-only access</text>
-<path d="M51 83v12M160 83v12M269 83v12" stroke="#1c3242" stroke-dasharray="2 2"/>
-</svg></div>
 <div class="dsec">Tech stack</div>
-<div class="stk"><span><b>Kotlin</b> 2.2</span><span><b>Android</b> SDK 35</span><span><b>Gradle</b> 8.14</span><span><b>WebView</b> hybrid</span><span><b>JavaScript</b> ES2022</span><span><b>Firebase</b> Auth</span><span><b>Cloud</b> Firestore</span><span><b>Credential</b> Manager</span><span><b>Speech</b> API</span><span><b>Canvas</b> render</span><span><b>R8</b> minify</span><span><b>GitHub</b> Pages</span></div>
-<div class="dsec">Mere apps</div>
+<div class="stk" id="dvStk"></div>
+<div class="dsec">Projects</div>
 <div class="apl">
-<div><em style="background:#00e0a4">UM</em><p style="margin:0"><b>Umpire Malasar</b><span>Cricket scoring aur live score</span></p></div>
-<div><em style="background:#7aa2ff">HD</em><p style="margin:0"><b>HARMAN DRONE</b><span>Drone seekhne ka app</span></p></div>
-<div><em style="background:#a855f7">AT</em><p style="margin:0"><b>HARMAN AERO TWIN</b><span>Drone simulator</span></p></div>
-<div><em style="background:#f2c230">HK</em><p style="margin:0"><b>HARMAN KHATA</b><span>Hisab-kitab khata</span></p></div>
-<div><em style="background:#ff7a1a">HC</em><p style="margin:0"><b>HARMAN CARDS</b><span>Card game scoreboard</span></p></div>
-<div><em style="background:#28c840">HV</em><p style="margin:0"><b>Harman Voice</b><span>Bolkar likhne ka app</span></p></div>
+<div><img src="icons/drone.png" alt=""><p style="margin:0"><b>Harman Drone</b><span>Drone seekhne ka app</span></p></div>
+<div><img src="icons/aerotwin.png" alt=""><p style="margin:0"><b>AeroTwin</b><span>Drone simulator</span></p></div>
+<div><img src="icons/khata.png" alt=""><p style="margin:0"><b>Khata</b><span>Hisab-kitab ka app</span></p></div>
+<div><img src="icons/cards.png" alt=""><p style="margin:0"><b>Harman Cards<small>(Play Store)</small></b><span>Card game scoreboard</span></p></div>
+<div><img src="icons/voice.png" alt=""><p style="margin:0"><b>Voice</b><span>Bolkar likhne ka app</span></p></div>
 </div>
 <div id="crSec" style="display:none">
 <div class="dsec">Credits · App ko behtar banane wale dost</div>
 <div id="crList"></div>
 <div class="crf" id="crForm" style="display:none">
-<b>Credit me naam jodein</b>
+<b>Credit me naam jode</b>
 <input class="tx" id="crN" maxlength="30" autocomplete="off" placeholder="Naam">
 <input class="tx" id="crH" maxlength="140" autocomplete="off" placeholder="Usne kya madad ki?">
 <div class="crp"><span class="av" id="crAv">?</span><button id="crG">Gallery</button><button id="crC">Camera</button><button id="crX" style="display:none">Photo hatao</button></div>
-<button class="big1" id="crAdd">Credit me jodein</button>
+<button class="big1" id="crAdd">Credit me jode</button>
 <div class="note" id="crMsg">Sabko turant dikhega.</div>
 <input type="file" id="crFile" accept="image/*" hidden>
 </div>
 </div>
-<div class="dsec">Contact</div>
-<button class="gh" id="dvGh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>github.com/godaramalasar</button>
+<div class="dver"><span>Umpire Malasar</span><span>Version <b id="dvV">1.3</b></span></div>
 <div class="dfoot">© 2026 Harman Godara · Made in Malasar</div>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -1242,22 +1207,41 @@ function openLive(){
     $('lvT').textContent='Gmail se login karke live shuru karein. Link WhatsApp par bhejiye — log bina login ke score dekh payenge.';
     $('lvLink').style.display='none';go.textContent='Google se login';$('lvOff').style.visibility='hidden';
   }else{
-    $('lvT').textContent=liveOn?'Score live ja raha hai. Ye link hamesha ek hi rahega — naye match me bhi.':'Live abhi band hai.';
+    let em='';try{em=fb.auth().currentUser.email||''}catch(e){}
+    $('lvT').textContent=(liveOn?'Score live ja raha hai. Ye link hamesha ek hi rahega — naye match me bhi.':'Live abhi band hai.')+(em?' Login: '+em:'');
     $('lvLink').textContent=(st.code?'Match code: '+st.code+'\n':'Match code ban raha hai…\n')+liveUrl();$('lvLink').style.display='block';
     go.textContent=liveOn?'Link WhatsApp / Share':'Live shuru karein';$('lvOff').style.visibility=liveOn?'visible':'hidden';
   }
   $('dlgLive').classList.add('show');
 }
+var loginFrom='live';
 window.onSignIn=(token,err)=>{
-  if(!token){$('lvN').textContent=err==='cancel'?'Login cancel hua':'Login nahi hua: '+err;return}
-  $('lvN').textContent='Login ho raha hai…';
+  const say=t=>{if(loginFrom==='home')toast(t);else $('lvN').textContent=t};
+  if(!token){say(err==='cancel'?'Login cancel hua':'Login nahi hua: '+err);drawAcc();return}
+  say('Login ho raha hai…');
   loadFB().then(()=>fb.auth().signInWithCredential(fb.auth.GoogleAuthProvider.credential(token)))
-    .then(r=>{liveUid=r.user.uid;setLive(true);openLive()})
-    .catch(e=>{$('lvN').textContent='Login nahi hua: '+(e&&(e.code||e.message)||e)});
+    .then(r=>{liveUid=r.user.uid;drawAcc();if(loginFrom==='home')toast('Login ho gaya: '+(r.user.email||''));else{setLive(true);openLive()}})
+    .catch(e=>{say('Login nahi hua: '+(e&&(e.code||e.message)||e));drawAcc()});
+};
+// Home par account: kaunsi Google ID se login hai
+function drawAcc(){
+  const el=$('hAcc');if(!(AND&&FB_CONFIG)){el.innerHTML='';return}
+  if(!fb){el.innerHTML='';return}
+  let u=null;try{u=fb.auth().currentUser}catch(e){}
+  if(!u){el.innerHTML=`<div class="acc"><p><b>Login nahi hai</b><span>Live score aur credit ke liye</span></p><button class="g" id="accIn">Google se login</button></div>`;return}
+  const nm=u.displayName||'Google account',ph=u.photoURL&&/^https:\/\//.test(u.photoURL)?`<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+  el.innerHTML=`<div class="acc"><span class="ai">${ph||esc(nm.charAt(0).toUpperCase())}</span><p><b>${esc(nm)}</b><span>${esc(u.email||'')}</span></p><button id="accOut">Logout</button></div>`;
+}
+$('hAcc').onclick=ev=>{
+  if(ev.target.closest('#accIn')){loginFrom='home';ev.target.textContent='Account chune…';try{AND.signIn()}catch(e){toast('Login yahan nahi chalta')}}
+  else if(ev.target.closest('#accOut')){
+    setLive(false);try{AND.signOut()}catch(e){}
+    fb.auth().signOut().then(()=>{liveUid=null;drawAcc();drawLive();toast('Logout ho gaya')});
+  }
 };
 $('lvb').onclick=()=>{if(IS_VIEW)return;openLive()};
 $('lvGo').onclick=()=>{
-  if(!liveUid){$('lvN').textContent='Google account chunein…';try{AND.signIn()}catch(e){$('lvN').textContent='Login yahan nahi chalta'}}
+  if(!liveUid){loginFrom='live';$('lvN').textContent='Google account chune…';try{AND.signIn()}catch(e){$('lvN').textContent='Login yahan nahi chalta'}}
   else if(!liveOn){setLive(true);openLive()}
   else{try{AND.share(`Live score: ${bat(0)} vs ${bat(1)}${st.code?`\nMatch code: ${st.code}`:''}\n${liveUrl()}\n(Code ${LIVE_HOST} par bhi daal sakte hain)`)}catch(e){}}
 };
@@ -1265,7 +1249,7 @@ $('lvOff').onclick=()=>{setLive(false);$('dlgLive').classList.remove('show')};
 $('lvNo').onclick=()=>$('dlgLive').classList.remove('show');
 if(AND&&FB_CONFIG){
   document.body.classList.add('app');drawLive();
-  loadFB().then(()=>fb.auth().onAuthStateChanged(u=>{liveUid=u?u.uid:null;drawLive();if(u&&liveOn)livePush();if(isOpen('devPg'))drawCredits()})).catch(()=>{});
+  loadFB().then(()=>fb.auth().onAuthStateChanged(u=>{liveUid=u?u.uid:null;drawLive();drawAcc();if(u&&liveOn)livePush();if(isOpen('devPg'))drawCredits()})).catch(()=>{});
 }
 // Dekhne wale ke liye score dikhana (website ya app)
 function showDoc(d){
@@ -1323,7 +1307,7 @@ function showHome(){
   if(IS_VIEW)stopWatch();
   if(micFor)D?.stop().catch(()=>{});
   $('sheet').classList.remove('show');
-  drawResume();pgOpen('home');subLive();
+  drawResume();drawAcc();pgOpen('home');subLive();
 }
 function hideHome(){pgClose('home');unsubLive()}
 function drawResume(){
@@ -1337,7 +1321,7 @@ $('hResume').onclick=ev=>{if(!ev.target.closest('#hRes'))return;const fin=st.cur
 $('hmb').onclick=()=>showHome();
 $('tStart').onclick=()=>openNew();
 $('tView').onclick=()=>{$('lvSec').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('hcIn').focus(),300)};
-const goCode=()=>{const c=$('hcIn').value.trim();if(!/^\d{4}$/.test(c)){$('hcN').textContent='4 ank ka code daalein';return}$('hcN').textContent='';$('hcIn').blur();openCode(c)};
+const goCode=()=>{const c=$('hcIn').value.trim();if(!/^\d{4}$/.test(c)){$('hcN').textContent='4 digit ka code daale';return}$('hcN').textContent='';$('hcIn').blur();openCode(c)};
 $('hcGo').onclick=goCode;
 $('hcIn').addEventListener('keydown',e=>{if(e.key==='Enter')goCode()});
 $('hPast').onclick=()=>{pv=null;plist=true;drawHist();$('sheet').classList.add('show')};
@@ -1366,6 +1350,9 @@ function drawLiveList(){
     if(!m||!Array.isArray(m.inns))return null;
     for(const k of ['bn','bw','ob'])if(!Array.isArray(m[k]))m[k]=[[],[]];
     const tm=d.t&&d.t.toMillis?d.t.toMillis():Date.now();
+    const b0=(m.inns[0]||[]).length,b1=(m.inns[1]||[]).length;
+    if(m.cur===1&&!b0)return null;                       // 1st innings khaali chhod kar khela: test match
+    if(!b0&&!b1&&Date.now()-tm>20*60e3)return null;      // shuru hi nahi hua aur purana
     return withM(m,()=>{
       const fin=st.cur===1&&innDone(1),live=!fin&&Date.now()-tm<20*60e3;
       const sc=i=>{const L=st.inns[i];return `${runsOf(L)}/${wkOf(L)} <small>(${ovStr(legOf(L))})</small>`};
@@ -1384,11 +1371,11 @@ function drawLiveList(){
 $('lvList').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b)openCode(b.dataset.c)};
 
 // ---------- Naya match (toss ke saath) ----------
-let nf={mode:'fr',toss:null,ch:'bat'},nLast='nA';
+let nf={mode:'fr',toss:null,ch:'bat',first:0},nLast='nA';
 const tn=(id,d)=>$(id).value.trim()||d;
 function openNew(){
   const b=st.so&&st.base?st.base:st;
-  nf={mode:st.mode||'fr',toss:null,ch:'bat'};
+  nf={mode:st.mode||'fr',toss:null,ch:'bat',first:0};
   $('nA').value=b.teams[0]==='Team A'?'':b.teams[0];$('nB').value=b.teams[1]==='Team B'?'':b.teams[1];
   $('nO').value=b.overs;$('nP').value=b.players;
   $('nMic').checked=st.autoMic!==false;$('nMicRow').style.display=AND?'flex':'none';
@@ -1402,6 +1389,9 @@ function openNew(){
 function drawNew(){
   const A=tn('nA','Team A'),B=tn('nB','Team B');
   $('nMode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===nf.mode));
+  const tr=nf.mode==='tr';$('nFr').style.display=tr?'none':'';$('nTr').style.display=tr?'':'none';
+  const [f0,f1]=$('nFirst').querySelectorAll('button');f0.textContent=A;f1.textContent=B;
+  $('nFirst').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===nf.first));
   const [t0,t1]=$('nToss').querySelectorAll('button');t0.textContent=A;t1.textContent=B;
   $('nToss').querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(nf.toss)===b.dataset.v));
   $('nCh').querySelectorAll('button').forEach(b=>b.classList.toggle('on',nf.toss!=null&&b.dataset.v===nf.ch));
@@ -1409,6 +1399,7 @@ function drawNew(){
   $('nSum').innerHTML=(w?`${esc(w)} ne toss jeeta, ${nf.ch==='bat'?'batting':'bowling'} chuni.<br>`:'')+`<b>${esc(first)}</b> pehle batting karegi`;
 }
 $('nMode').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;nf.mode=b.dataset.v;if(nf.mode==='tr')$('nP').value=11;drawNew()};
+$('nFirst').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;nf.first=+b.dataset.v;drawNew()};
 $('nToss').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;nf.toss=nf.toss===+b.dataset.v?null:+b.dataset.v;drawNew()};
 $('nCh').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;if(nf.toss==null){nf.toss=0}nf.ch=b.dataset.v;drawNew()};
 for(const id of ['nA','nB']){$(id).addEventListener('input',drawNew);$(id).addEventListener('focus',()=>nLast=id)}
@@ -1421,10 +1412,10 @@ $('nGo').onclick=()=>{
   if(!(p>=2&&p<=11)){$('nN').textContent='Player 2 se 11 tak';return}
   const A=tn('nA','Team A'),B=tn('nB','Team B');
   if(low(A)===low(B)){$('nN').textContent='Dono team ke naam alag rakhein';return}
-  const first=nf.toss==null?0:(nf.ch==='bat'?nf.toss:1-nf.toss);
+  const tr=nf.mode==='tr',first=!tr?nf.first:nf.toss==null?0:(nf.ch==='bat'?nf.toss:1-nf.toss);
   archive();
   st=fresh({mode:nf.mode,overs:o,players:p,teams:first===0?[A,B]:[B,A],autoMic:$('nMic').checked});
-  st.go=1;if(nf.toss!=null)st.toss={w:[A,B][nf.toss],c:nf.ch};
+  st.go=1;if(tr&&nf.toss!=null)st.toss={w:[A,B][nf.toss],c:nf.ch};
   ex=null;pgClose('newPg');hideHome();draw();startInn();
 };
 function tossTxt(){return st.toss?`Toss: ${st.toss.w} (${st.toss.c==='bat'?'batting':'bowling'} chuni)`:''}
@@ -1565,25 +1556,13 @@ async function sharePhoto(m){
 }
 
 // ---------- Developer ----------
-const DEV_T=[
-  ['p','$ '],['k','whoami\n'],['','harman_godara · Android developer\n'],
-  ['p','$ '],['k','cat stack.txt\n'],['','Kotlin 2.2 · Android SDK 35 · Gradle 8.14\nWebView hybrid · JavaScript ES2022\nFirebase Auth · Cloud Firestore (Delhi)\n'],
-  ['p','$ '],['k','./umpire --status\n'],['o','✔ '],['',`release v${APP_VER} · signed · R8\n`],['o','✔ '],['','live sync: realtime < 1s\n'],['o','✔ '],['','voice input: hi-IN\n'],
-  ['p','$ '],['m','_']
-];
+const STACK=['Kotlin','Android SDK 35','Gradle 8.14','WebView','JavaScript','HTML / CSS','Firebase Auth','Cloud Firestore','Credential Manager','Speech Recognition','Canvas','R8','GitHub Pages'];
 let dvTm=null;
 function openDev(){
   $('dvV').textContent=APP_VER;pgOpen('devPg');$('devPg').scrollTop=0;drawCredits();subCredits();
-  clearTimeout(dvTm);const pre=$('dvT');
-  const all=DEV_T.map(([c,t])=>[c,t]);let seg=0,ch=0;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const paint=(done)=>{let h='';for(let i=0;i<all.length;i++){const [c,t]=all[i];if(c==='m')continue;const part=i<seg?t:i===seg?t.slice(0,ch):'';if(!part)continue;h+=c?`<span class="${c}">${esc(part)}</span>`:esc(part)}pre.innerHTML=h+'<span class="cur"></span>'};
-  if(reduce){seg=all.length;paint();return}
-  const step=()=>{if(!isOpen('devPg'))return;if(seg>=all.length){paint();return}
-    const t=all[seg][1];if(all[seg][0]==='m'){seg++;step();return}
-    ch+=all[seg][0]==='k'?1:3;if(ch>=t.length){seg++;ch=0}
-    paint();dvTm=setTimeout(step,all[seg]&&all[seg][0]==='k'?55:14)};
-  step();
+  clearTimeout(dvTm);const box=$('dvStk');box.innerHTML='';let i=0;
+  const step=()=>{if(!isOpen('devPg')||i>=STACK.length)return;const s=document.createElement('span');s.textContent=STACK[i++];box.appendChild(s);dvTm=setTimeout(step,70)};
+  dvTm=setTimeout(step,150);
 }
 $('dvBack').onclick=()=>{pgClose('devPg');unsubCredits()};
 
@@ -1638,7 +1617,6 @@ $('crList').onclick=ev=>{
   else{crDel=id;crDelT=setTimeout(()=>{crDel=null;drawCredits()},3000)}
   drawCredits();
 };
-$('dvGh').onclick=()=>{const u='https://github.com/godaramalasar';if(AND&&typeof AND.openUrl==='function')AND.openUrl(u);else window.open(u,'_blank','noopener')};
 
 draw();
 if(IS_VIEW){pgClose('home');$('vst').textContent='Live score load ho raha hai…'}
