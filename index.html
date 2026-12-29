@@ -202,6 +202,9 @@ svg.mi{width:16px;height:16px;fill:currentColor}
 .hr .d{display:flex;flex-wrap:wrap;gap:4px}
 .hr i{min-width:24px;height:24px;padding:0 4px;border-radius:12px;border-width:0;font-size:11px}
 .hr strong{text-align:end;font-size:16px}
+.hr .ob{height:24px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:var(--soft);font-size:12px;font-weight:700;color:var(--ink);align-self:center}
+.hr .ob.no{border-style:dashed;color:var(--grn);background:transparent}
+.viewer .hr .ob{pointer-events:none;border-color:transparent;background:transparent;color:var(--mut)}
 .br{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .br b{color:var(--mut);font-size:14px}
 .br strong{font-size:17px}
@@ -373,6 +376,7 @@ input.tx{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;b
 .ck{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600}.ck input{width:20px;height:20px}
 .big1{width:100%;height:50px;border:0;border-radius:6px;background:var(--grn);color:#fff;font-size:17px;font-weight:800;margin-top:12px}
 .rc{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.rc:empty{display:none}
+.rc button.pb{background:var(--grn);border-color:var(--grn);color:#fff}
 .rc button{height:30px;padding:0 9px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-size:13px;font-weight:600}
 .pr{display:flex;align-items:center;gap:4px;padding-inline-start:4px;border-bottom:1px solid var(--line);height:42px}
 .pr .i{width:24px;font-size:12px;color:var(--mut)}
@@ -866,7 +870,7 @@ $('strips').onclick=ev=>{
 let edCb=null;
 function openEdit(title,val,cb){
   if(IS_VIEW)return;
-  $('edT').textContent=title;$('edIn').value=val;edCb=cb;$('edN').textContent='';$('edBack').innerHTML='';$('edChips').innerHTML='';
+  edPickJ=null;$('edT').textContent=title;$('edIn').value=val;edCb=cb;$('edN').textContent='';$('edBack').innerHTML='';$('edChips').innerHTML='';
   $('dlgEd').classList.add('show');
   if(!D)setTimeout(()=>$('edIn').focus(),60);
 }
@@ -877,16 +881,38 @@ function backList(k){
   return R.bats.map((p,i)=>p.ret&&!p.out?i:-1).filter(i=>i>=0);
 }
 function bringBack(r){log().push({t:'rb',k:r,r:0});vib(40);sBat=[];refresh()}
+// Naam badalne ke baad: purana match ho to Purane match me save, abhi wala ho to normal
+function afterEdit(m){
+  if(pv&&m===pv){const P=loadPast(),i=P.findIndex(x=>x.id===m.id);if(i>=0){P[i]=m;const j=JSON.stringify(P);try{localStorage.setItem(PK,j)}catch(e){}try{AND&&AND.savePast(j)}catch(e){}}drawHist();return}
+  if(st.cur===1&&innDone(1))archive();   // khatam match ki copy bhi naye naam ke saath
+  refresh();
+}
 function openBat(k,inn=st.cur){
-  openEdit(`P${k+1} ka naam`,st.bn[inn][k]||'',v=>{st.bn[inn][k]=v;if(inn===st.cur&&sBat[0]===k)sBat.shift();refresh()});
+  const m=st;
+  openEdit(`P${k+1} ka naam`,m.bn[inn][k]||'',v=>{m.bn[inn][k]=v;if(m===st&&inn===st.cur&&sBat[0]===k)sBat.shift();afterEdit(m)});
   edChips(rosterChips('bat',inn));
-  const bl=inn===st.cur?backList(k):[];
+  const bl=(inn===st.cur&&!pv)?backList(k):[];
   if(bl.length)$('edBack').innerHTML='Iski jagah wapas:'+bl.map(r=>`<button data-r="${r}">${esc(bName(st.cur,r))}</button>`).join('');
 }
 $('edBack').onclick=ev=>{const b=ev.target.closest('[data-r]');if(!b)return;edCb=null;closeEd();bringBack(+b.dataset.r)};
-function openBowl(j,fromStrip,inn=st.cur){openEdit(`B${j+1} ka naam`,st.bw[inn][j]||'',v=>{st.bw[inn][j]=v;if(fromStrip){sBowl=null;wNewJ=null}refresh()});edChips(rosterChips('bowl',inn))}
+function openBowl(j,fromStrip,inn=st.cur){const m=st;openEdit(`B${j+1} ka naam`,m.bw[inn][j]||'',v=>{m.bw[inn][j]=v;if(fromStrip){sBowl=null;wNewJ=null}afterEdit(m)});edChips(rosterChips('bowl',inn))}
+// History > Over: kis over me kaun bowler tha (baad me bhi bhar sakte hain)
+let edPickJ=null;
+function openOverBowl(o,inn){
+  const m=st,cur=m.ob[inn][o];
+  const setJ=j=>{m.ob[inn][o]=j;afterEdit(m)};
+  openEdit(`Over ${o+1} ka bowler`,cur!=null?(m.bw[inn][cur]||''):'',v=>{
+    if(!v)return;
+    let j=m.bw[inn].findIndex((n,i)=>low(n||('B'+(i+1)))===low(v));
+    if(j<0){j=m.bw[inn].length;m.bw[inn].push(v)}
+    setJ(j);
+  });
+  edPickJ=j=>{edPickJ=null;edCb=null;closeEd();setJ(j)};
+  const used=m.bw[inn].map((n,i)=>`<button class="pb" data-j="${i}">${esc(wName(inn,i))}</button>`).join('');
+  $('edChips').innerHTML=used+rosterChips('bowl',inn).filter(n=>!m.bw[inn].some(x=>low(x)===low(n))).map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('');
+}
 function edChips(L){$('edChips').innerHTML=L.map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('')}
-$('edChips').onclick=ev=>{const b=ev.target.closest('[data-n]');if(!b)return;$('edIn').value=b.dataset.n;$('edOk').click()};
+$('edChips').onclick=ev=>{const pj=ev.target.closest('[data-j]');if(pj&&edPickJ){edPickJ(+pj.dataset.j);return}const b=ev.target.closest('[data-n]');if(!b)return;$('edIn').value=b.dataset.n;$('edOk').click()};
 $('edMic').onclick=()=>{
   if(micFor==='ed'){D?.stop().catch(()=>{});return}
   if(listen('ed',t=>{$('edIn').value=t;$('edMic').classList.remove('on')},x=>{$('edIn').value=x}))$('edMic').classList.add('on');
@@ -1099,7 +1125,7 @@ function drawHist0(){
   $('sub').querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{hm=x.dataset.s;drawHist()});
   const L=st.inns[hv];
   if(hm==='ov'){
-    const rows=groups(L).map((ov,i)=>{const j=st.ob[hv][i];return `<div class="hr"><b>${i+1}</b><div class="d">${ov.map(dot).join('')}${j!=null?`<span style="font-size:12px;color:var(--mut);align-self:center">${esc(wName(hv,j))}</span>`:''}</div><strong>${runsOf(ov)}</strong></div>`});
+    const rows=groups(L).map((ov,i)=>{const j=st.ob[hv][i];return `<div class="hr"><b>${i+1}</b><div class="d">${ov.map(dot).join('')}${j!=null?`<button class="ob" data-o="${i}">${esc(wName(hv,j))}</button>`:IS_VIEW?'':`<button class="ob no" data-o="${i}">+ Bowler</button>`}</div><strong>${runsOf(ov)}</strong></div>`});
     $('hl').innerHTML=rows.length?rows.join(''):'<div class="empty">Abhi koi ball nahi</div>';
     $('hs').textContent='';return;
   }
@@ -1130,10 +1156,12 @@ function drawHist0(){
 $('hl').onclick=ev=>{
   if(plist){const m=ev.target.closest('[data-i]');if(m){pv=loadPast()[+m.dataset.i];plist=false;hv=0;hm='sc';drawHist()}return}
   if(ev.target.closest('#pcp')){openCopy(pv);return}
-  if(pv)return;
-  if(ev.target.closest('#swb')){log().push({t:'sw',r:0});vib(30);refresh();return}
-  const r=ev.target.closest('[data-k],[data-j]');if(!r)return;
-  if(r.dataset.k!=null)openBat(+r.dataset.k,hv);else openBowl(+r.dataset.j,false,hv);
+  if(IS_VIEW)return;
+  if(!pv&&ev.target.closest('#swb')){log().push({t:'sw',r:0});vib(30);refresh();return}
+  const ob=ev.target.closest('[data-o]'),r=ev.target.closest('[data-k],[data-j]');
+  const go=f=>pv?withM(pv,f):f();
+  if(ob)go(()=>openOverBowl(+ob.dataset.o,hv));
+  else if(r)go(()=>r.dataset.k!=null?openBat(+r.dataset.k,hv):openBowl(+r.dataset.j,false,hv));
 };
 $('pair').onclick=ev=>{const b=ev.target.closest('[data-k]');if(b)openBat(+b.dataset.k)};
 $('bwl').onclick=()=>{
