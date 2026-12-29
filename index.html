@@ -89,6 +89,7 @@ i.ex{background:var(--ex);border-color:var(--ex);font-size:12px}
 .strip button.mic.on{background:var(--red)}
 .strip button.x{background:transparent;font-size:20px;padding:0 6px}
 .strip.two{flex-wrap:wrap}.strip .chips.full{flex:0 0 100%;order:9}
+.strip button.pb{background:var(--grn);color:#fff;font-weight:700}
 .strip button.rn{background:transparent;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);font-weight:600}
 svg.mi{width:16px;height:16px;fill:currentColor}
 </style>
@@ -129,6 +130,8 @@ svg.mi{width:16px;height:16px;fill:currentColor}
 .pad #wb{background:var(--red)}
 .pad .xb{display:none;background:var(--ex);font-size:17px;font-weight:700}
 .pad.tour .xb{display:block}
+.pad.fr{grid-template-rows:1fr 1fr .5fr 48px;min-height:236px}
+.pad.fr .xb[data-x=wd],.pad.fr .xb[data-x=nb]{display:block;grid-column:span 2}
 .pad .xb.act{background:#f2c230;color:#1a1400;outline:3px solid var(--ink);outline-offset:-3px}
 .pad #rob,.pad #rtb{background:var(--card);color:var(--red);border:2px solid var(--red);font-size:15px;font-weight:700}
 .pad #rtb{color:var(--acc);border-color:var(--acc)}
@@ -454,7 +457,7 @@ input.tx{width:100%;height:42px;border:1px solid var(--line);border-radius:4px;b
 <div class="pg" id="newPg"><div class="pw">
 <div class="ph"><button class="ic" id="nBack" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg></button><b>Naya match</b></div>
 <div class="fl">Mode</div>
-<div class="seg" id="nMode"><button data-v="fr">Friendly<small>Sirf 0–6, W</small></button><button data-v="tr">Tournament<small>Wide, No-ball, Bye</small></button></div>
+<div class="seg" id="nMode"><button data-v="fr">Friendly<small>Wide/No-ball ka run nahi</small></button><button data-v="tr">Tournament<small>Wide, No-ball, Bye</small></button></div>
 <div class="fl">Teams</div>
 <div class="tm2"><input class="tx" id="nA" maxlength="20" placeholder="Team A" autocomplete="off"><span>vs</span><input class="tx" id="nB" maxlength="20" placeholder="Team B" autocomplete="off"></div>
 <div class="rc" id="nTeams"></div>
@@ -623,6 +626,7 @@ function replay(L){
     if(e.t==='n'){if(S){S.r+=e.r;S.b++;hit(S,e.r)}sr=e.r}
     else if(e.t==='nb'){if(S){S.r+=e.r-1;S.b++;hit(S,e.r-1)}sr=e.r-1}
     else if(e.t==='wd')sr=e.r-1;
+    else if(e.t==='fn'){if(S){S.r+=e.r;S.b++;hit(S,e.r)}sr=e.r}
     else if(e.t==='b'||e.t==='lb'){if(S)S.b++;sr=e.r}
     else if(e.t==='w'){
       if(S&&!e.x)S.b++;
@@ -652,14 +656,16 @@ const isMeta=e=>e.t==='sw'||e.t==='rt'||e.t==='rb';
 function groups(L){const g=[];let n=0;for(const e of L){if(isMeta(e))continue;const k=Math.floor(n/6);while(g.length<=k)g.push([]);g[k].push(e);if(legal(e))n++}return g}
 function dot(e){
   if(e.t==='w')return e.x?'<i class="wk">Wd W</i>':'<i class="wk">W</i>';
-  if(e.t==='ro')return `<i class="wk">${e.x==='wd'?'Wd ':e.x==='nb'?'Nb ':''}RO${e.k?'+'+e.k:''}</i>`;
+  if(e.t==='ro')return `<i class="wk">${e.x==='wd'?'Wd ':e.x==='nb'||e.x==='fn'?'Nb ':''}RO${e.k?'+'+e.k:''}</i>`;
   if(e.t==='wd')return `<i class="ex">Wd${e.r>1?'+'+(e.r-1):''}</i>`;
+  if(e.t==='fw')return '<i class="ex">Wd</i>';
+  if(e.t==='fn')return `<i class="ex">Nb${e.r?'+'+e.r:''}</i>`;
   if(e.t==='nb')return `<i class="ex">Nb${e.r>1?'+'+(e.r-1):''}</i>`;
   if(e.t==='b')return `<i class="ex">B${e.r}</i>`;
   if(e.t==='lb')return `<i class="ex">Lb${e.r}</i>`;
   return `<i class="${e.r===0?'z':e.r===4?'b4':e.r===6?'b6':'n'}">${e.r}</i>`;
 }
-function freeHit(L){for(let i=L.length-1;i>=0;i--){const e=L[i],t=e.t;if(t==='wd'||isMeta(e)||((t==='ro'||t==='w')&&e.x==='wd'))continue;return t==='nb'||(t==='ro'&&e.x==='nb')}return false}
+function freeHit(L){for(let i=L.length-1;i>=0;i--){const e=L[i],t=e.t;if(t==='wd'||t==='fw'||isMeta(e)||((t==='ro'||t==='w')&&e.x==='wd'))continue;return t==='nb'||t==='fn'||(t==='ro'&&(e.x==='nb'||e.x==='fn'))}return false}
 
 function innDone(i){
   const L=st.inns[i];
@@ -679,8 +685,8 @@ function result(){
 function draw(){
   const T=tot(),L=log(),two=st.cur===1,done=innDone(st.cur);
   const n=legOf(L),o=Math.floor(n/6),r=n%6,runs=runsOf(L),wk=wkOf(L);
-  if(done||st.mode==='fr')ex=null;
-  $('pad').classList.toggle('tour',st.mode==='tr');
+  if(done||(st.mode==='fr'&&ex&&ex!=='nb'))ex=null;
+  $('pad').classList.toggle('tour',st.mode==='tr');$('pad').classList.toggle('fr',st.mode==='fr');
   $('bat').textContent=bat(st.cur);
   $('inn').textContent=(two?'2nd inn':'1st inn')+' · '+(st.so?'Super over':st.mode==='tr'?'Tournament':'Friendly');
   $('ovTot').textContent=st.overs;
@@ -819,7 +825,9 @@ function renderStrips(){
         `<button data-a="wed">Likho</button><button class="x" data-a="wx" aria-label="Band">×</button></div>`;
     }else{
       const prev=st.ob[c][sBowl-1];
-      const chips=st.bw[c].map((n,j)=>j===prev?'':`<button data-a="wpick" data-j="${j}">${esc(wName(c,j))}</button>`).join('');
+      const lastOv={};st.ob[c].forEach((j,o)=>{if(j!=null&&o<sBowl)lastOv[j]=o});
+      const order=st.bw[c].map((n,j)=>j).filter(j=>j!==prev).sort((a,b)=>(lastOv[b]??-1)-(lastOv[a]??-1));
+      const chips=order.map(j=>`<button class="${lastOv[j]!=null?'pb':''}" data-a="wpick" data-j="${j}">${esc(wName(c,j))}</button>`).join('');
       const rc=rosterChips('bowl').map(n=>`<button class="rn" data-a="wroster" data-n="${esc(n)}">${esc(n)}</button>`).join('');
       h+=`<div class="strip"><span class="t">Over ${sBowl+1}:</span><div class="chips">${chips}${rc}</div><button class="mic" data-a="wnew">+ Naya</button><button class="x" data-a="wx" aria-label="Band">×</button></div>`;
     }
@@ -919,21 +927,23 @@ $('rob').onclick=()=>{
   const [bs,bn]=$('roW').querySelectorAll('button');
   bs.innerHTML=`${esc(bName(st.cur,R.s))}<small>strike wala</small>`;
   bn.innerHTML=`${esc(bName(st.cur,R.ns))}<small>non-striker</small>`;
-  $('roX').classList.toggle('show',st.mode==='tr');
+  $('roX').classList.add('show');$('roB').querySelector('[data-v="wd"]').style.display=st.mode==='fr'?'none':'';
   ex=null;drawRo();draw();$('dlgRo').classList.add('show');
 };
 for(const [id,key] of [['roR','k'],['roW','who'],['roE','end'],['roB','x']])
   $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ro[key]=key==='k'?+b.dataset.v:b.dataset.v;drawRo()});
 $('roNo').onclick=()=>$('dlgRo').classList.remove('show');
 $('roOk').onclick=()=>{
-  const e={t:'ro',k:ro.k,r:ro.k+(ro.x?1:0),who:ro.who,end:ro.end};
-  if(ro.x)e.x=ro.x;
+  const fr=st.mode==='fr'&&ro.x==='nb';
+  const e={t:'ro',k:ro.k,r:ro.k+(ro.x&&!fr?1:0),who:ro.who,end:ro.end};
+  if(ro.x)e.x=fr?'fn':ro.x;
   $('dlgRo').classList.remove('show');add(e);
 };
 
 document.querySelectorAll('[data-r]').forEach(btn=>btn.onclick=()=>{
   const k=+btn.dataset.r,t=ex;ex=null;
-  if(t==='wd'||t==='nb')add({t,r:1+k});
+  if(t==='nb'&&st.mode==='fr')add({t:'fn',r:k});   // Friendly no-ball: sirf bat ke run
+  else if(t==='wd'||t==='nb')add({t,r:1+k});
   else if((t==='b'||t==='lb')&&k>0)add({t,r:k});
   else add({t:'n',r:k});
 });
@@ -946,6 +956,7 @@ $('wb').onclick=()=>{
 };
 document.querySelectorAll('[data-x]').forEach(btn=>btn.onclick=()=>{
   if(innDone(st.cur))return;
+  if(st.mode==='fr'&&btn.dataset.x==='wd'){ex=null;add({t:'fw',r:0});return} // Friendly wide: dobara ball, koi run nahi
   ex=ex===btn.dataset.x?null:btn.dataset.x;vib(20);draw();
 });
 $('un').onclick=()=>{
@@ -980,7 +991,7 @@ $('enOk').onclick=()=>{st.ended[1]=true;$('dlgEnd').classList.remove('show');vib
 
 // Setup
 let sm='fr';
-const MH={fr:'Sirf 0–6, W aur Undo. Har ball par ek tap.',tr:'Wide, No-ball, Bye, Leg-bye bhi. Extra par 2 tap.'};
+const MH={fr:'Wide/No-ball ka extra run nahi. No-ball par bat ke run jude, agli ball Free hit.',tr:'Wide, No-ball, Bye, Leg-bye bhi. Extra par 2 tap.'};
 function drawSeg(){document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===sm));$('mH').textContent=MH[sm]}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sm=b.dataset.m;if(!st.inns[0].length)$('sP').value=sm==='tr'?11:$('sP').value;drawSeg()});
 $('sb').onclick=()=>{$('sCode').textContent=st.code?'Match code: '+st.code:(AND&&FB_CONFIG?'Live chalu karne par match code banega':'');$('amRow').style.display=AND?'flex':'none';$('sM').checked=st.autoMic!==false;sm=st.mode;drawSeg();$('sA').value=st.teams[0];$('sB').value=st.teams[1];$('sO').value=st.overs;$('sP').value=st.players;$('sN').textContent='';$('dlgSet').classList.add('show')};
@@ -1058,7 +1069,7 @@ $('cpOk').onclick=async()=>{
 let hv=0,hm='sc';
 function bowlStats(i){
   const L=st.inns[i],g=groups(L),B=st.bw[i].map(()=>({b:0,r:0,w:0,m:0}));let un=0;
-  const conc=e=>e.t==='n'||e.t==='wd'||e.t==='nb'||e.t==='w'?(e.r||0):e.t==='ro'?(e.x?e.r:e.k):0;
+  const conc=e=>e.t==='n'||e.t==='wd'||e.t==='nb'||e.t==='w'||e.t==='fn'?(e.r||0):e.t==='ro'?(e.x?e.r:e.k):0;
   g.forEach((ov,o)=>{const j=st.ob[i][o];const S=j!=null?B[j]:null;if(!S){un+=legOf(ov);return}
     let c=0;for(const e of ov){if(legal(e))S.b++;c+=conc(e);if(e.t==='w')S.w++}
     S.r+=c;if(legOf(ov)===6&&c===0)S.m++});
@@ -1103,7 +1114,9 @@ function drawHist0(){
   }).join('')+'</tbody></table>';
   const sumT=f=>L.reduce((x,e)=>x+f(e),0);
   const xb=sumT(e=>e.t==='b'?e.r:0),xl=sumT(e=>e.t==='lb'?e.r:0),xw=sumT(e=>e.t==='wd'||((e.t==='ro'||e.t==='w')&&e.x==='wd')?e.r:0),xn=sumT(e=>e.t==='nb'||(e.t==='ro'&&e.x==='nb')?1:0);
-  h+=`<div class="tline"><b>Extras ${xb+xl+xw+xn}</b><span>b ${xb}, lb ${xl}, w ${xw}, nb ${xn}</span></div>`;
+  const fwC=sumT(e=>e.t==='fw'?1:0),fnC=sumT(e=>e.t==='fn'||(e.t==='ro'&&e.x==='fn')?1:0);
+  h+=(xb+xl+xw+xn||!(fwC+fnC))?`<div class="tline"><b>Extras ${xb+xl+xw+xn}</b><span>b ${xb}, lb ${xl}, w ${xw}, nb ${xn}</span></div>`:'';
+  if(fwC+fnC)h+=`<div class="tline"><b>Wide ${fwC} · No-ball ${fnC}</b><span>Friendly: extra run nahi</span></div>`;
   h+=`<div class="tline tot"><b>Total ${runsOf(L)}-${wkOf(L)}</b><span>${ovStr(n)} Ov, RR ${n?(runsOf(L)*6/n).toFixed(2):'0.00'}${hv===1?' · Target '+st.target:''}</span></div>`;
   const {B,un}=bowlStats(hv);
   if(B.length){
@@ -1532,7 +1545,8 @@ function scoreCanvas(){
     });
     const sumT=f=>L.reduce((a,e)=>a+f(e),0);
     const xb=sumT(e=>e.t==='b'?e.r:0),xl=sumT(e=>e.t==='lb'?e.r:0),xw=sumT(e=>e.t==='wd'||((e.t==='ro'||e.t==='w')&&e.x==='wd')?e.r:0),xn=sumT(e=>e.t==='nb'||(e.t==='ro'&&e.x==='nb')?1:0);
-    y+=46;font(600,25);txt(`Extras ${xb+xl+xw+xn}  (b ${xb}, lb ${xl}, w ${xw}, nb ${xn})`,P,y,'#6b7280');
+    const fwC=sumT(e=>e.t==='fw'?1:0),fnC=sumT(e=>e.t==='fn'||(e.t==='ro'&&e.x==='fn')?1:0);
+    y+=46;font(600,25);txt(fwC+fnC&&!(xb+xl+xw+xn)?`Wide ${fwC} · No-ball ${fnC} (extra run nahi)`:`Extras ${xb+xl+xw+xn}  (b ${xb}, lb ${xl}, w ${xw}, nb ${xn})`,P,y,'#6b7280');
     txt(`RR ${n?(runsOf(L)*6/n).toFixed(2):'0.00'}`,W-P,y,'#6b7280','right');
     const B=bowlStats(i).B.map((S,j)=>({S,j})).filter(o=>o.S.b||o.S.r);
     if(B.length){
